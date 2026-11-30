@@ -563,6 +563,30 @@
     .gantt-grid{--gc:38px}
     .mobile-tab button{font-size:9.5px}
   }
+
+
+  /* 发丝线紧凑列表（工作板块） */
+  .rowlist{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+  .rowlist .trow{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border)}
+  .rowlist .trow:last-child{border-bottom:none}
+  .rowlist .trow:hover{background:#fafbfc}
+  .rowlist .trow.done{opacity:.62}
+  .rowlist .trow.editing{background:#fafbfc}
+
+  /* ===== 新增弹窗（所有板块统一） ===== */
+  .add-trigger{display:inline-flex;align-items:center;gap:5px;border:1px dashed var(--border);background:transparent;color:var(--muted);font-size:13.5px;padding:9px 12px;border-radius:var(--radius);cursor:pointer;font-family:inherit;transition:all .15s}
+  .add-trigger:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-soft)}
+  .list-add{margin-top:10px}
+  .modal-mask{position:fixed;inset:0;background:rgba(15,23,42,.42);display:none;align-items:flex-start;justify-content:center;z-index:9999;padding:0 16px 40px;overflow-y:auto}
+  .modal-mask.open{display:flex}
+  .modal-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);width:100%;max-width:560px;margin-top:6vh;box-shadow:0 18px 48px rgba(0,0,0,.18);overflow:hidden}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border)}
+  .modal-head h3{margin:0;font-size:16px;font-weight:700}
+  .modal-x{border:none;background:transparent;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:0 4px}
+  .modal-x:hover{color:var(--text)}
+  .modal-body{padding:18px}
+  .modal-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--border);background:var(--card)}
+  @media(max-width:767px){ .modal-mask{padding:0 0 30px} .modal-box{margin-top:0;max-width:none;border-radius:0;min-height:100vh;border:none} }
 </style>
 </head>
 <body>
@@ -658,12 +682,21 @@
 
 <div class="toast" id="toast"></div>
 
+<!-- 新增弹窗容器 -->
+<div class="modal-mask" id="addModal">
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3 id="addModalTitle">新增</h3><button class="modal-x" id="addModalX" title="关闭">×</button></div>
+    <div class="modal-body" id="addModalBody"></div>
+    <div class="modal-foot"><button class="btn" id="addModalCancel">取消</button><button class="btn btn-primary" id="addModalSave">保存</button></div>
+  </div>
+</div>
+
 <script>
 (function(){
   "use strict";
   const STORE_KEY = "wb_workbench_data_v1";
   const SEED_FLAG  = "wb_workbench_seeded";
-  const APP_VERSION = "2026.09.28.67"; // 工作台代码版本（每次改功能后由助手递增末位），用于跨设备"自检更新"
+  const APP_VERSION = "2026.09.28.68"; // 工作台代码版本（每次改功能后由助手递增末位），用于跨设备"自检更新"
   const editing = {}; // 正在编辑的条目 id
 
   /* ---------- 工具 ---------- */
@@ -1158,6 +1191,25 @@
   function toast(msg){
     const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show");
     clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("show"),1900);
+  }
+
+  /* ===== 通用新增弹窗 ===== */
+  let _modalSaveFn=null;
+  function openAddModal(title, bodyHtml, saveFn, saveLabel){
+    const mask=document.getElementById("addModal"); if(!mask) return;
+    document.getElementById("addModalTitle").textContent=title||"新增";
+    document.getElementById("addModalBody").innerHTML=bodyHtml||"";
+    document.getElementById("addModalSave").textContent=saveLabel||"保存";
+    _modalSaveFn=typeof saveFn==="function"?saveFn:null;
+    mask.classList.add("open");
+    try{ if(typeof killAutofill==="function") killAutofill(); }catch(e){}
+    const first=mask.querySelector("#addModalBody input:not([type=file]):not([type=checkbox]),#addModalBody textarea,#addModalBody select");
+    if(first) setTimeout(()=>{ try{ first.focus(); }catch(e){} },80);
+  }
+  function closeAddModal(){
+    const mask=document.getElementById("addModal"); if(!mask) return;
+    mask.classList.remove("open"); _modalSaveFn=null;
+    document.getElementById("addModalBody").innerHTML="";
   }
 
   /* 恢复快照：首次打开且本地无数据时，用内置真实数据恢复（已有本地数据则忽略）。含个人 Webhook，仅供本机恢复使用 */
@@ -2094,7 +2146,7 @@
     const t = todayStr();
     const overdue = x.status!=='done' && x.due && x.due<t;
     if(editing[x.id]){
-      return `<div class="card"><div class="edit-box">
+      return `<div class="trow editing"><div class="edit-box">
         <input id="e-title" value="${esc(x.title)}">
         <label class="ck-line"><input type="checkbox" id="e-flash"${x.flash?' checked':''}> 突发事项</label>
         <div class="form-grid" id="e-due-field"><input id="e-due" type="date" value="${esc(x.due||'')}"></div>
@@ -2106,7 +2158,7 @@
       </div></div>`;
     }
     const done=(x.status==="done"||x.archived);
-    return `<div class="card"><div class="item-row ${done?'item done':''}">
+    return `<div class="trow ${done?'done':''}"><div class="item-row">
       <div class="ck ${done?'done':''}" data-done="${x.id}">${done?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>':''}</div>
       <div class="item-main">
         <div class="item-title" style="${overdue?'color:var(--danger)':''}">${esc(x.title)}${x.remind?'<span class="tag p2" style="margin-left:6px">提醒</span>':''}${x.flash?'<span class="tag" style="margin-left:6px;background:#fff0e6;color:#d9480f;border-color:#ffd8a8">突发事项</span>':''}</div>
@@ -2119,11 +2171,8 @@
       </div>
     </div></div>`;
   }
-  function renderTasks(){
-    let html = `<div class="view-head"><span class="sub">${viewMeta.tasks.s}</span><button class="btn btn-ghost" data-go="routines" style="margin-left:auto">⚙ 配置例行工作</button></div>`;
-    html += filterBarHtml("tasks");
-    html += `<div class="card">
-      <div class="form-grid">
+  function taskFormHtml(){
+    return `<div class="form-grid">
         <div class="field"><label>事项</label><input id="tt-title" placeholder="要做什么？"></div>
         <div class="field"><label>标签</label><input id="tt-tags" placeholder="如：寄售,库存,回款"></div>
       </div>
@@ -2133,12 +2182,9 @@
         <div class="field" id="tt-start-field"><label>开始日期</label><input id="tt-start" type="date" value="${todayStr()}"></div>
         <div class="field" id="tt-due-field"><label>到期日</label><input id="tt-due" type="date"></div>
       </div>
-      <div class="field" id="tt-note-field" style="margin-bottom:10px"><label>备注</label><input id="tt-note" placeholder="补充说明"></div>
-      <button class="btn btn-primary" id="tt-add">+ 添加工作</button>
-    </div>`;
-    html += `<div id="task-list"></div>`;
-    document.getElementById("view-tasks").innerHTML = mobileBannerHtml() + html;
-    const ttAdd=document.getElementById("tt-add");
+      <div class="field" id="tt-note-field" style="margin-bottom:10px"><label>备注</label><input id="tt-note" placeholder="补充说明"></div>`;
+  }
+  function wireTaskForm(){
     const ttRem=document.getElementById("tt-remind");
     const ttStartF=document.getElementById("tt-start-field");
     const ttFlashEl=document.getElementById("tt-flash");
@@ -2151,20 +2197,32 @@
     }
     if(ttRem) ttRem.onchange=updateFlashFields;
     if(ttFlashEl) ttFlashEl.onchange=updateFlashFields;
-    if(ttAdd) ttAdd.onclick=()=>{
-      const title=document.getElementById("tt-title").value.trim();
-      if(!title){ toast("请填写事项"); return; }
-      const flash = document.getElementById("tt-flash") ? document.getElementById("tt-flash").checked : false;
-      const tags = document.getElementById("tt-tags").value.trim();
-      if(flash){
-        state.tasks.push({id:uid(), type:"temp", title, status:"todo", flash:true, tags, regTime:nowLocal(), created:todayStr()});
-      }else{
-        const remind = ttRem?ttRem.checked:false;
-        const due = document.getElementById("tt-due").value||"";
-        const start = remind ? "" : (document.getElementById("tt-start").value || todayStr());
-        state.tasks.push({id:uid(), type:"temp", title, status:"todo", due, start, remind, note:document.getElementById("tt-note").value.trim(), tags, regTime:nowLocal(), created:todayStr()});
-      }
-      save(); renderAll(); toast("已添加");
+    updateFlashFields();
+  }
+  function renderTasks(){
+    let html = `<div class="view-head"><span class="sub">${viewMeta.tasks.s}</span><button class="btn btn-ghost" data-go="routines" style="margin-left:auto">⚙ 配置例行工作</button></div>`;
+    html += filterBarHtml("tasks");
+    html += `<div id="task-list"></div>`;
+    html += `<button class="add-trigger list-add" id="tt-open">＋ 添加工作</button>`;
+    document.getElementById("view-tasks").innerHTML = mobileBannerHtml() + html;
+    const ttOpen=document.getElementById("tt-open");
+    if(ttOpen) ttOpen.onclick=()=>{
+      openAddModal("添加工作", taskFormHtml(), ()=>{
+        const title=document.getElementById("tt-title").value.trim();
+        if(!title){ toast("请填写事项"); return false; }
+        const flash = document.getElementById("tt-flash") ? document.getElementById("tt-flash").checked : false;
+        const tags = document.getElementById("tt-tags").value.trim();
+        if(flash){
+          state.tasks.push({id:uid(), type:"temp", title, status:"todo", flash:true, tags, regTime:nowLocal(), created:todayStr()});
+        }else{
+          const remind = document.getElementById("tt-remind")?document.getElementById("tt-remind").checked:false;
+          const due = document.getElementById("tt-due").value||"";
+          const start = remind ? "" : (document.getElementById("tt-start").value || todayStr());
+          state.tasks.push({id:uid(), type:"temp", title, status:"todo", due, start, remind, note:document.getElementById("tt-note").value.trim(), tags, regTime:nowLocal(), created:todayStr()});
+        }
+        save(); renderAll(); toast("已添加");
+      }, "添加");
+      wireTaskForm();
     };
     const goBtn=document.querySelector("#view-tasks [data-go='routines']");
     if(goBtn) goBtn.onclick=()=>setView("routines");
@@ -2180,7 +2238,7 @@
     if(q) base=base.filter(x=> (x.title||"").toLowerCase().includes(q) || (x.tags||"").toLowerCase().includes(q) || (x.note||"").toLowerCase().includes(q));
     base.sort((a,b)=>{ if(!!a.flash!==!!b.flash) return a.flash?1:-1; if(a.due&&b.due) return a.due<b.due?-1:1; if(a.due) return -1; if(b.due) return 1; return 0; });
     if(!base.length){ box.innerHTML='<div class="card empty">没有符合条件的工作</div>'; return; }
-    box.innerHTML = base.map(x=>taskCard(x)).join("");
+    box.innerHTML = `<div class="rowlist">` + base.map(x=>taskCard(x)).join("") + `</div>`;
     bindItemEvents(box);
     const eFlash=box.querySelector("#e-flash");
     if(eFlash){ eFlash.onchange=updateEFlashFields; updateEFlashFields(); }
@@ -2230,10 +2288,8 @@
   }
 
   /* ---------- 会议情况 ---------- */
-  function renderMeetings(){
-    let html = `<div class="view-head"><span class="sub">${viewMeta.meetings.s}</span></div>`;
-    html += `<div class="card">
-      <div class="form-grid">
+  function meetingFormHtml(){
+    return `<div class="form-grid">
         <div class="field"><label>会议主题</label><input id="m-title" placeholder="如：Q3 复盘会"></div>
         <div class="field"><label>备注</label><input id="m-note" placeholder="补充说明"></div>
       </div>
@@ -2241,9 +2297,11 @@
         <div class="field"><label>日期</label><input id="m-date" type="date" value="${todayStr()}"></div>
         <div class="field"><label>时间</label><input id="m-time" type="time" value="09:00"></div>
         <div class="field"><label>地点</label><select id="m-loc">${locOptions("")}</select></div>
-      </div>
-      <button class="btn btn-primary" id="m-add" style="margin-top:10px">+ 添加会议</button>
-    </div>`;
+      </div>`;
+  }
+  function renderMeetings(){
+    let html = `<div class="view-head"><span class="sub">${viewMeta.meetings.s}</span></div>`;
+
     if(!state.meetings.length){
       html += `<div class="card empty">还没有会议记录</div>`;
     }else{
@@ -2258,13 +2316,16 @@
       html += `<div class="mtg-grid">`; past.forEach(x=>{ html += meetingCard(x, true); }); html += `</div>`;
       html += `</details>`;
     }
+    html += `<button class="add-trigger list-add" id="m-open">＋ 添加会议</button>`;
     document.getElementById("view-meetings").innerHTML = mobileBannerHtml() + html;
-    const addBtn=document.getElementById("m-add");
+    const addBtn=document.getElementById("m-open");
     if(addBtn) addBtn.onclick=()=>{
-      const title=document.getElementById("m-title").value.trim();
-      if(!title){ toast("请填写会议主题"); return; }
-      state.meetings.push({id:uid(), date:document.getElementById("m-date").value, time:document.getElementById("m-time").value, location:document.getElementById("m-loc").value, title, note:document.getElementById("m-note").value.trim(), notified:{d1:false,h1:false,m10:false}, created:todayStr()});
-      save(); renderAll(); toast("已记录");
+      openAddModal("添加会议", meetingFormHtml(), ()=>{
+        const title=document.getElementById("m-title").value.trim();
+        if(!title){ toast("请填写会议主题"); return false; }
+        state.meetings.push({id:uid(), date:document.getElementById("m-date").value, time:document.getElementById("m-time").value, location:document.getElementById("m-loc").value, title, note:document.getElementById("m-note").value.trim(), notified:{d1:false,h1:false,m10:false}, created:todayStr()});
+        save(); renderAll(); toast("已记录");
+      }, "添加");
     };
     bindItemEvents(document.getElementById("view-meetings"));
   }
@@ -2365,47 +2426,45 @@
     full.forEach((x,k)=>{ x.order=k; });
     save(); renderMemoList();
   }
-  function renderNoteCore(){
-    const g=flt.memos.g;
-    let html = `<div class="view-head"><span class="sub">${viewMeta.memos.s}</span></div>`;
-    html += filterBarHtml("memos");
+  function memoFormHtml(g){
     if(g==="erp"){
-      html += `<div class="card">
-        <div class="form-grid">
+      return `<div class="form-grid">
           <div class="field"><label>名称</label><input id="mm-title" placeholder="如：省医 ERP"></div>
           <div class="field"><label>账号</label><input id="mm-account" placeholder="登录账号" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
         </div>
         <div class="form-grid">
           <div class="field"><label>密码</label><input id="mm-password" type="password" placeholder="登录密码" autocomplete="new-password"></div>
           <div class="field"><label>备注</label><input id="mm-note" placeholder="补充说明"></div>
-        </div>
-        <button class="btn btn-primary" id="mm-add">+ 添加到 ERP</button>
-      </div>`;
-    }else{
-      html += `<div class="card">
-        <div class="field" style="margin-bottom:10px"><label>标题</label><input id="mm-title" placeholder="备忘标题"></div>
-        <div class="field" style="margin-bottom:10px"><label>内容</label><textarea id="mm-content" placeholder="随手记，支持多行"></textarea></div>
-        <button class="btn btn-primary" id="mm-add">+ 添加备忘</button>
-      </div>`;
+        </div>`;
     }
+    return `<div class="field" style="margin-bottom:10px"><label>标题</label><input id="mm-title" placeholder="备忘标题"></div>
+      <div class="field" style="margin-bottom:10px"><label>内容</label><textarea id="mm-content" placeholder="随手记，支持多行"></textarea></div>`;
+  }
+  function renderNoteCore(){
+    const g=flt.memos.g;
+    let html = `<div class="view-head"><span class="sub">${viewMeta.memos.s}</span></div>`;
+    html += filterBarHtml("memos");
     html += `<div id="memo-list"></div>`;
+    html += `<button class="add-trigger list-add" id="mm-open">＋ 添加${g==="erp"?"ERP 账号":"随记"}</button>`;
     document.getElementById("sr-note-box").innerHTML = html;
-    const addBtn=document.getElementById("mm-add");
+    const addBtn=document.getElementById("mm-open");
     if(addBtn) addBtn.onclick=()=>{
-      const title=document.getElementById("mm-title").value.trim();
-      if(!title){ toast(g==="erp"?"请填写名称":"请填写标题"); return; }
-      const now=todayStr();
-      let mo=0; state.memos.forEach(x=>{ if(typeof x.order==="number" && x.order<mo) mo=x.order; });
-      if(g==="erp"){
-        state.memos.push({id:uid(), group:"erp", title,
-          account:(document.getElementById("mm-account").value||"").trim(),
-          password:document.getElementById("mm-password").value||"",
-          note:(document.getElementById("mm-note").value||"").trim(),
-          created:now, updated:now, done:false, order:mo-1});
-      }else{
-        state.memos.push({id:uid(), group:"note", title, content:document.getElementById("mm-content").value.trim(), created:now, updated:now, done:false, order:mo-1});
-      }
-      save(); renderAll(); toast("已保存");
+      openAddModal(g==="erp"?"添加 ERP 账号":"添加随记", memoFormHtml(g), ()=>{
+        const title=document.getElementById("mm-title").value.trim();
+        if(!title){ toast(g==="erp"?"请填写名称":"请填写标题"); return false; }
+        const now=todayStr();
+        let mo=0; state.memos.forEach(x=>{ if(typeof x.order==="number" && x.order<mo) mo=x.order; });
+        if(g==="erp"){
+          state.memos.push({id:uid(), group:"erp", title,
+            account:(document.getElementById("mm-account").value||"").trim(),
+            password:document.getElementById("mm-password").value||"",
+            note:(document.getElementById("mm-note").value||"").trim(),
+            created:now, updated:now, done:false, order:mo-1});
+        }else{
+          state.memos.push({id:uid(), group:"note", title, content:document.getElementById("mm-content").value.trim(), created:now, updated:now, done:false, order:mo-1});
+        }
+        save(); renderAll(); toast("已保存");
+      }, "添加");
     };
     wireFilter("memos", renderMemoList, renderMemos);
     renderMemoList();
@@ -2496,15 +2555,15 @@
 
 
   /* ---------- 灵感库 ---------- */
-  function renderIdeaCore(){
-    let html = `<div class="view-head"><span class="sub">${viewMeta.ideas.s}</span></div>`;
-    html += `<div class="card">
-      <div class="form-grid">
+  function ideaFormHtml(){
+    return `<div class="form-grid">
         <div class="field" style="grid-column:1/-1"><label>灵感内容</label><textarea id="i-content" placeholder="捕捉一个好点子…"></textarea></div>
         <div class="field"><label>标签</label><input id="i-tag" placeholder="如：效率 / 产品 / 客户"></div>
-      </div>
-      <button class="btn btn-primary" id="i-add">+ 收入灵感库</button>
-    </div>`;
+      </div>`;
+  }
+  function renderIdeaCore(){
+    let html = `<div class="view-head"><span class="sub">${viewMeta.ideas.s}</span></div>`;
+
     const list=[...state.ideas].sort((a,b)=>(b.created||"").localeCompare(a.created||""));
     if(!list.length) html += `<div class="card empty">灵感库还是空的，记录第一个想法吧</div>`;
     list.forEach(x=>{
@@ -2527,13 +2586,16 @@
         </div>
       </div></div>`;
     });
+    html += `<button class="add-trigger list-add" id="i-open">＋ 收入灵感库</button>`;
     document.getElementById("sr-idea-box").innerHTML = html;
-    const addBtn=document.getElementById("i-add");
+    const addBtn=document.getElementById("i-open");
     if(addBtn) addBtn.onclick=()=>{
-      const content=document.getElementById("i-content").value.trim();
-      if(!content){ toast("请填写灵感内容"); return; }
-      state.ideas.push({id:uid(), content, tag:document.getElementById("i-tag").value.trim(), created:todayStr()});
-      save(); renderAll(); toast("已收藏");
+      openAddModal("收入灵感库", ideaFormHtml(), ()=>{
+        const content=document.getElementById("i-content").value.trim();
+        if(!content){ toast("请填写灵感内容"); return false; }
+        state.ideas.push({id:uid(), content, tag:document.getElementById("i-tag").value.trim(), created:todayStr()});
+        save(); renderAll(); toast("已收藏");
+      }, "收藏");
     };
     bindItemEvents(document.getElementById("sr-idea-box"));
   }
@@ -2624,25 +2686,28 @@
       </div>
     </div>${progHtml}${form}</div>`;
   }
-  function renderProjects(){
-    let html = `<div class="view-head"><span class="sub">${viewMeta.projects.s}</span></div>`;
-    html += filterBarHtml("projects");
-    html += `<div class="card">
-      <div class="form-grid">
+  function projectFormHtml(){
+    return `<div class="form-grid">
         <div class="field" style="grid-column:1/-1"><label>项目名称</label><input id="pj-title" placeholder="如：医院寄售系统对接"></div>
         <div class="field"><label>项目日期</label><input id="pj-date" type="date"></div>
       </div>
-      <div class="field" style="margin-bottom:10px"><label>项目说明</label><input id="pj-note" placeholder="目标 / 范围 / 关键节点"></div>
-      <button class="btn btn-primary" id="pj-add">+ 新增项目</button>
-    </div>`;
+      <div class="field" style="margin-bottom:10px"><label>项目说明</label><input id="pj-note" placeholder="目标 / 范围 / 关键节点"></div>`;
+  }
+  function renderProjects(){
+    let html = `<div class="view-head"><span class="sub">${viewMeta.projects.s}</span></div>`;
+    html += filterBarHtml("projects");
+
     html += `<div id="project-list"></div>`;
+    html += `<button class="add-trigger list-add" id="pj-open">＋ 新增项目</button>`;
     document.getElementById("view-projects").innerHTML = mobileBannerHtml() + html;
-    const add=document.getElementById("pj-add");
+    const add=document.getElementById("pj-open");
     if(add) add.onclick=()=>{
-      const title=document.getElementById("pj-title").value.trim();
-      if(!title){ toast("请填写项目名称"); return; }
-      state.projects.push({id:uid(), title, date:document.getElementById("pj-date").value||"", note:document.getElementById("pj-note").value.trim(), created:todayStr(), archived:false, progress:[]});
-      save(); renderAll(); toast("已新增项目");
+      openAddModal("新增项目", projectFormHtml(), ()=>{
+        const title=document.getElementById("pj-title").value.trim();
+        if(!title){ toast("请填写项目名称"); return false; }
+        state.projects.push({id:uid(), title, date:document.getElementById("pj-date").value||"", note:document.getElementById("pj-note").value.trim(), created:todayStr(), archived:false, progress:[]});
+        save(); renderAll(); toast("已新增项目");
+      }, "新增");
     };
     wireFilter("projects", renderProjectList);
     renderProjectList();
@@ -2923,18 +2988,18 @@
       <button class="rv-file-del" data-rvfdel="${i}" title="删除附件">×</button>
     </div>`).join("")+'</div>';
   }
-  function renderReviewCore(){
-    const box=document.getElementById("sr-review-box"); if(!box) return;
-    const list=[...(state.reviews||[])].sort((a,b)=>(b.updated||b.created||"").localeCompare(a.updated||a.created||""));
-    let h=`<div class="card">
-      <div class="field" style="margin-bottom:10px"><label>合集标题</label><input id="rv-title" placeholder="如：9月寄售库存对账问题复盘"></div>
+  function reviewFormHtml(){
+    return `<div class="field" style="margin-bottom:10px"><label>合集标题</label><input id="rv-title" placeholder="如：9月寄售库存对账问题复盘"></div>
       <div class="form-grid">
         <div class="field"><label>问题阐述</label><textarea id="rv-issue" placeholder="发生了什么问题、背景与影响…" style="min-height:90px"></textarea></div>
         <div class="field"><label>解决方案</label><textarea id="rv-solution" placeholder="采取的解决办法、结论与后续动作…" style="min-height:90px"></textarea></div>
       </div>
-      <div class="field" style="margin-top:10px"><label>附件（单文件 ≤ 2MB，存云端）</label><input type="file" id="rv-files" multiple style="font-size:13px"></div>
-      <button class="btn btn-primary" id="rv-add" style="margin-top:10px">+ 新建复盘合集</button>
-    </div>`;
+      <div class="field" style="margin-top:10px"><label>附件（单文件 ≤ 2MB，存云端）</label><input type="file" id="rv-files" multiple style="font-size:13px"></div>`;
+  }
+  function renderReviewCore(){
+    const box=document.getElementById("sr-review-box"); if(!box) return;
+    const list=[...(state.reviews||[])].sort((a,b)=>(b.updated||b.created||"").localeCompare(a.updated||a.created||""));
+    let h=``;
     if(!list.length){
       h+='<div class="card empty">还没有工作复盘合集，上面写一个吧</div>';
     }else{
@@ -2972,9 +3037,10 @@
         h+='</div>';
       });
     }
+    h+='<button class="add-trigger list-add" id="rv-open">＋ 新建复盘合集</button>';
     box.innerHTML=h;
-    const addBtn=document.getElementById("rv-add");
-    if(addBtn) addBtn.onclick=()=>addReview();
+    const rvOpen=document.getElementById("rv-open");
+    if(rvOpen) rvOpen.onclick=()=>openAddModal("新建复盘合集", reviewFormHtml(), ()=>addReview(), "保存");
     bindItemEvents(box);
     box.querySelectorAll("[data-rvtoggle]").forEach(b=>b.onclick=()=>{ const id=b.getAttribute("data-rvtoggle"); reviewOpen=reviewOpen===id?null:id; renderReviewCore(); });
     box.querySelectorAll("[data-rvaddfile]").forEach(b=>b.onclick=()=>{ const id=b.getAttribute("data-rvaddfile"); const inp=document.createElement("input"); inp.type="file"; inp.multiple=true; inp.onchange=()=>attachReviewFiles(id,inp.files); inp.click(); });
@@ -2988,7 +3054,7 @@
   }
   function addReview(){
     const title=document.getElementById("rv-title").value.trim();
-    if(!title){ toast("请填写合集标题"); return; }
+    if(!title){ toast("请填写合集标题"); return false; }
     const issue=document.getElementById("rv-issue").value.trim();
     const solution=document.getElementById("rv-solution").value.trim();
     const fi=document.getElementById("rv-files");
@@ -3844,6 +3910,20 @@
   });
   window.addEventListener("focus", ()=>{ checkDayRollover(); });   // 桌面端切回窗口也检查跨天
   window.addEventListener("pagehide", flushPendingPush);
+  // 弹窗按钮绑定
+  (function(){
+    const mask=document.getElementById("addModal"); if(!mask) return;
+    document.getElementById("addModalX").onclick=closeAddModal;
+    document.getElementById("addModalCancel").onclick=closeAddModal;
+    document.getElementById("addModalSave").onclick=()=>{
+      if(!_modalSaveFn) return;
+      const r=_modalSaveFn();
+      if(r!==false) closeAddModal();
+    };
+    mask.onclick=(e)=>{ if(e.target===mask) closeAddModal(); };
+    document.addEventListener("keydown",(e)=>{ if(e.key==="Escape" && mask.classList.contains("open")) closeAddModal(); });
+  })();
+
   window.addEventListener("online", ()=>autoSync());
 })();
 </script>
