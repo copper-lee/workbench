@@ -141,6 +141,7 @@
   .item-title{font-size:15px;font-weight:600;word-break:break-word}
   .item.done .item-title{text-decoration:line-through;color:var(--muted)}
   .item-sub{font-size:13px;color:var(--muted);margin-top:3px;word-break:break-word;white-space:pre-wrap}
+  .item-note{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.35;word-break:break-word}
   .erp-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .erp-val{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--text)}
   .erp-pw{letter-spacing:2px}
@@ -658,7 +659,7 @@
   .pl-item{display:flex;align-items:baseline;gap:10px;font-size:13px;line-height:1.5}
   .pl-date{color:var(--muted);font-size:12px;flex:0 0 62px;white-space:nowrap}
   .pl-text{flex:1;min-width:0;color:var(--text);word-break:break-word}
-  .pl-tools{display:flex;gap:2px;flex:0 0 auto;opacity:.45}
+  .pl-tools{display:flex;gap:2px;flex:0 0 auto;opacity:.45;margin-left:62px}
   .pl-item:hover .pl-tools{opacity:1}
   .pr-more{border:0;background:transparent;color:var(--muted);font-size:12.5px;padding:5px 0;cursor:pointer;font-family:inherit}
   .pr-more:hover{color:var(--text)}
@@ -774,7 +775,7 @@
   "use strict";
   const STORE_KEY = "wb_workbench_data_v1";
   const SEED_FLAG  = "wb_workbench_seeded";
-  const APP_VERSION = "2026.09.28.70"; // 工作台代码版本（每次改功能后由助手递增末位），用于跨设备"自检更新"
+  const APP_VERSION = "2026.09.28.71"; // 工作台代码版本（每次改功能后由助手递增末位），用于跨设备"自检更新"
   const editing = {}; // 正在编辑的条目 id
 
   /* ---------- 工具 ---------- */
@@ -1517,7 +1518,7 @@
     const upcoming = state.meetings.filter(x=> x.date>=t && x.date<=t7 && !meetingPast(x))
       .sort((a,b)=> ((a.date||"")+(a.time||"")).localeCompare((b.date||"")+(b.time||""))).slice(0,6);
     const noteCount = (state.memos||[]).filter(x=> memoGroup(x)!=="erp").length;   // 工作随记：只数随记子栏，不含 ERP / 工作复盘 / 灵感
-    let html = `<div class="view-head"><span class="sub">${viewMeta.overview.s}</span></div>`;
+    let html = ``;
     if(!isSyncOn()){
       html += `<div class="sync-guide no-print" data-go="settings">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-9 9 9 9 0 0 1-6.36-2.64L3 21"/><path d="M3 12a9 9 0 0 1 9-9 9 9 0 0 1 6.36 2.64L21 3"/><path d="M21 3v6h-6M3 21v-6h6"/></svg>
@@ -1548,7 +1549,6 @@
         return `<div class="ov-meet-item${m.cls?' over':''}"><div class="ck ov-ck" data-done="${x.id}" title="点击标记完成"></div><div style="flex:1"><div style="font-weight:600${m.cls?';color:var(--danger)':''}">${esc(x.title)}</div>${meta?`<div class="ov-time">${m.text?esc(m.text):''}${m.text&&cleanNote(x.note)?' · ':''}${cleanNote(x.note)?esc(cleanNote(x.note)):''}</div>`:''}</div></div>`;
       }).join("")+`</div>`;
     }
-    html += `<button class="ov-more" data-go="tasks">查看全部工作 →</button>`;
     html += `</div>`;
     /* 今日会议（近 7 天待开） */
     html += `<div class="ov-card">
@@ -1561,7 +1561,6 @@
         return `<div class="ov-meet-item ${isToday?'ov-today':''}"><div class="ov-dot"></div><div style="flex:1"><div style="font-weight:600">${esc(x.title)}</div><div class="ov-time">${isToday?'今天':esc(x.date)} ${esc(x.time||'')}${x.location?(' · '+esc(x.location)):''}</div></div></div>`;
       }).join("")+`</div>`;
     }
-    html += `<button class="ov-more" data-go="meetings">查看全部会议 →</button>`;
     html += `</div>`;
     document.getElementById("view-overview").innerHTML = html;
     document.querySelectorAll("#view-overview [data-go]").forEach(b=>b.onclick=()=>{
@@ -1583,7 +1582,7 @@
     const list = state.routines;
     const enabledCount = list.filter(x=>x.enabled).length;
     const todayMatch = list.filter(r=>routineMatchDate(r,todayStr())).length;
-    let html = `<div class="view-head"><span class="sub">${viewMeta.routines.s}</span><button class="head-add" id="rt-open-top">＋ 新增例行工作</button></div>`;
+    let html = `<div class="view-head"></div>`;
     html += `<div class="rt-card ${rtOpen?'open':''}">
       <div class="rt-head" id="rt-toggle">
         <svg class="rt-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
@@ -2082,10 +2081,10 @@
   const viewMeta = {
     overview:{t:"工作总览", s:"今日待办 · 近一周会议 · 关键摘要"},
     calendar:{t:"日历", s:"工作甘特图 + 会议日历（周 / 月可切换）"},
-    routines:{t:"例行工作", s:"按规则自动生成到工作"},
-    tasks:{t:"工作", s:"临时一次性工作 · 完成归档"},
-    meetings:{t:"会议情况", s:"日期 / 时间"},
-    projects:{t:"项目管理", s:"长周期任务 · 可登记最新进度"},
+    routines:{t:"例行工作", s:""},
+    tasks:{t:"工作", s:""},
+    meetings:{t:"会议情况", s:""},
+    projects:{t:"项目管理", s:""},
     memos:{t:"随记与复盘", s:""},
     ideas:{t:"灵感库", s:"捕捉每一个好点子"},
     summary:{t:"AI 复盘", s:"日 / 周 / 月复盘 · 导出 PDF"},
@@ -2154,7 +2153,7 @@
 
   /* ---------- 通用筛选 / 搜索工具条 ---------- */
   let flt = { tasks:{f:"todo",q:""}, projects:{f:"todo",q:""}, memos:{f:"todo",q:"",g:"note",tab:"note"} };
-  function filterBarHtml(scope){
+  function filterBarHtml(scope, addHtml){
     const f=flt[scope].f;
     let statusRow=`<div class="seg">`;
     if(scope==="tasks"||scope==="projects"){
@@ -2162,9 +2161,9 @@
       const nTodo = arr.filter(x=> scope==="tasks" ? !(x.archived||x.status==="done") : !x.archived).length;
       const nDone = arr.filter(x=> scope==="tasks" ? (x.archived||x.status==="done") : !!x.archived).length;
       statusRow += `<button class="fb ${f==='todo'?'active':''}" data-f="todo">未完成 <em>${nTodo}</em></button>`
-        + `<button class="fb ${f==='done'?'active':''}" data-f="done">已完成 <em>${nDone}</em></button>`
-        + `<button class="fb ${f==='all'?'active':''}" data-f="all">全部</button>`;
+        + `<button class="fb ${f==='done'?'active':''}" data-f="done">已完成 <em>${nDone}</em></button>`;
       if(scope==="tasks") statusRow += `<button class="fb ${f==='routine'?'active':''}" data-f="routine">例行工作</button>`;
+      statusRow += `<button class="fb ${f==='all'?'active':''}" data-f="all">全部</button>`;
     }else{
       statusRow += `<button class="fb ${f==='all'?'active':''}" data-f="all">全部</button>`
         + `<button class="fb ${f==='todo'?'active':''}" data-f="todo">未完成</button>`
@@ -2172,6 +2171,7 @@
     }
     statusRow += `</div>`;
     if(scope==="memos" && flt.memos.g==="erp") statusRow="";
+    else if(addHtml) statusRow = statusRow.slice(0,-6) + addHtml + '</div>';   /* 新增按钮与筛选行同一行（对齐「进行中」那行） */
     const ph = (scope==="memos"&&flt.memos.g==="erp") ? "搜索名称 / 账号 / 备注…" : "⊘ 搜索";
     return `<div class="toolbar no-print">${statusRow}<input class="search" id="search-${scope}" value="${esc(flt[scope].q)}" placeholder="${ph}" style="padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:14px"></div>`;
   }
@@ -2247,9 +2247,10 @@
     const t = todayStr();
     const overdue = x.status!=='done' && x.due && x.due<t;
     const done=(x.status==="done"||x.archived);
+    const note=cleanNote(x.note);
     return `<div class="trow ${done?'done':''}"><div class="item-row">
       <div class="ck ${done?'done':''}" data-done="${x.id}">${done?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>':''}</div>
-      <div class="item-main"><div class="item-title"${overdue?' style="color:var(--danger)"':''}>${esc(x.title)}</div></div>
+      <div class="item-main"><div class="item-title"${overdue?' style="color:var(--danger)"':''}>${esc(x.title)}</div>${note?`<div class="item-note" title="${esc(note)}">${esc(note)}</div>`:''}</div>
       <div class="row-meta">
         ${taskRowTags(x)}
         ${taskRowDate(x)}
@@ -2324,12 +2325,11 @@
       renderRoutines("view-tasks");
       const rbox=document.getElementById("view-tasks");
       const head=rbox&&rbox.querySelector(".view-head");
-      if(head) head.insertAdjacentHTML("afterend", filterBarHtml("tasks"));
+      if(head) head.insertAdjacentHTML("afterend", filterBarHtml("tasks", '<button class="head-add" id="rt-open-top">＋ 新增例行工作</button>'));
       wireFilter("tasks", renderTasks);
       return;
     }
-    let html = `<div class="view-head"><span class="sub">${viewMeta.tasks.s}</span><button class="head-add" id="tt-open">＋ 添加工作</button></div>`;
-    html += filterBarHtml("tasks");
+    let html = filterBarHtml("tasks", '<button class="head-add" id="tt-open">＋ 添加工作</button>');
     html += `<div id="task-list"></div>`;
     document.getElementById("view-tasks").innerHTML = mobileBannerHtml() + html;
     const ttOpen=document.getElementById("tt-open");
@@ -2404,7 +2404,7 @@
       <div class="mb-body">
         <div class="mb-title">${esc(x.title)} ${pastTag}</div>
         <div class="mb-line"><span class="mb-tag">${esc(x.time||'时间待定')}</span></div>
-        <div class="mb-line mb-loc">${x.location?esc(x.location):'地点待定'}</div>
+        ${x.location?`<div class="mb-line mb-loc">${esc(x.location)}${x.location==='线上会议'&&x.meetNo?(' · '+esc(x.meetNo)):''}</div>`:''}
         ${x.note?`<div class="mb-line">${esc(x.note)}</div>`:''}
         <div class="mb-acts">
           ${wxOn&&!isPast?`<button class="icon-btn" data-mpush="${x.id}" title="立即试推提醒"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>`:''}
@@ -2425,6 +2425,7 @@
         <div class="field"><label>时间</label><input id="e-time" type="time" value="${esc(x.time||'09:00')}"></div>
       </div>
       <div class="field"><label>地点</label><select id="e-loc">${locOptions(x.location)}</select></div>
+      <div class="field" id="e-code-field" style="display:${x.location==='线上会议'?'':'none'}"><label>会议号</label><input id="e-code" value="${esc(x.meetNo||'')}" placeholder="线上会议号 / 链接"></div>
       <button type="button" class="btn btn-danger modal-del" id="md-del">删除这条会议</button>`;
   }
   function openMeetingEdit(id){
@@ -2433,11 +2434,13 @@
       x.date=document.getElementById("e-date").value;
       x.time=document.getElementById("e-time").value;
       x.location=document.getElementById("e-loc").value;
+      x.meetNo=meetingLocCode("e-code");
       x.title=document.getElementById("e-title").value.trim()||x.title;
       x.note=document.getElementById("e-note").value.trim();
       if(x.notified && (x.notified.m30!==undefined || x.notified.m10!==undefined || x.notified.d1===undefined || x.notified.h1===undefined)) x.notified={d1:false,h1:false,m10:false};
       save(); renderAll(); toast("已保存");
     }, "保存");
+    wireLocCode("e-loc", "e-code");
     const del=document.getElementById("md-del");
     if(del) del.onclick=()=>{
       if(confirm("确定删除这条会议？")){
@@ -2457,17 +2460,31 @@
         <div class="field"><label>日期</label><input id="m-date" type="date" value="${todayStr()}"></div>
         <div class="field"><label>时间</label><input id="m-time" type="time" value="09:00"></div>
         <div class="field"><label>地点</label><select id="m-loc">${locOptions("")}</select></div>
+        <div class="field" id="m-code-field" style="display:none"><label>会议号</label><input id="m-code" placeholder="线上会议号 / 链接"></div>
       </div>`;
   }
+  function wireLocCode(locId, fieldId){
+    const sync=()=>{ const l=document.getElementById(locId), f=document.getElementById(fieldId); if(l&&f) f.style.display=(l.value==="线上会议")?"":"none"; };
+    /* 用 document 级事件委托，避免弹窗内 select 节点被重建后 onchange 丢失 */
+    if(!window._locWire){ window._locWire={}; document.addEventListener("change", e=>{
+      const id=e.target&&e.target.id; if(id==="m-loc"||id==="e-loc"){ const f=document.getElementById(id==="m-loc"?"m-code-field":"e-code-field"); if(f) f.style.display=(e.target.value==="线上会议")?"":"none"; }
+    }, true); }
+    sync();
+  }
+  function meetingLocCode(codeId){
+    const loc=document.getElementById(codeId==="m-code"?"m-loc":"e-loc");
+    const el=document.getElementById(codeId);
+    return (loc&&loc.value==="线上会议"&&el)?el.value.trim():"";
+  }
   function renderMeetings(){
-    let html = `<div class="view-head"><span class="sub">${viewMeta.meetings.s}</span><button class="head-add" id="m-open">＋ 添加会议</button></div>`;
+    let html = `<div class="view-head"></div>`;
 
     if(!state.meetings.length){
-      html += `<div class="card empty">还没有会议记录</div>`;
+      html += `<div class="mtg-group"><div class="sub-head">待开 <small>0 场</small><button class="head-add" id="m-open">＋ 添加会议</button></div></div><div class="card empty">还没有会议记录</div>`;
     }else{
       const pending = state.meetings.filter(x=>!meetingPast(x)).sort((a,b)=> ((a.date||"")+(a.time||"")).localeCompare((b.date||"")+(b.time||"")));
       const past = state.meetings.filter(x=> meetingPast(x)).sort((a,b)=> ((b.date||"")+(b.time||"")).localeCompare((a.date||"")+(b.time||"")));
-      html += `<div class="mtg-group"><div class="sub-head">待开 <small>${pending.length} 场</small></div>`;
+      html += `<div class="mtg-group"><div class="sub-head">待开 <small>${pending.length} 场</small><button class="head-add" id="m-open">＋ 添加会议</button></div>`;
       if(!pending.length) html += `<div class="card empty">暂无待开会议</div>`;
       html += `<div class="mtg-grid">`; pending.forEach(x=>{ html += meetingCard(x, false); }); html += `</div>`;
       html += `</div>`;
@@ -2482,9 +2499,10 @@
       openAddModal("添加会议", meetingFormHtml(), ()=>{
         const title=document.getElementById("m-title").value.trim();
         if(!title){ toast("请填写会议主题"); return false; }
-        state.meetings.push({id:uid(), date:document.getElementById("m-date").value, time:document.getElementById("m-time").value, location:document.getElementById("m-loc").value, title, note:document.getElementById("m-note").value.trim(), notified:{d1:false,h1:false,m10:false}, created:todayStr()});
+        state.meetings.push({id:uid(), date:document.getElementById("m-date").value, time:document.getElementById("m-time").value, location:document.getElementById("m-loc").value, meetNo:meetingLocCode("m-code"), title, note:document.getElementById("m-note").value.trim(), notified:{d1:false,h1:false,m10:false}, created:todayStr()});
         save(); renderAll(); toast("已记录");
       }, "添加");
+      wireLocCode("m-loc", "m-code");
     };
     bindItemEvents(document.getElementById("view-meetings"));
   }
@@ -2504,8 +2522,8 @@
     const add = (tab==="note"||tab==="erp")
       ? {id:"mm-open", t:"＋ 添加"+(tab==="erp"?"ERP 账号":"随记")}
       : (tab==="review" ? {id:"rv-open", t:"＋ 新建复盘合集"} : {id:"i-open", t:"＋ 收入灵感库"});
-    let html=`<div class="view-head"><button class="head-add" id="${add.id}">${add.t}</button></div>`;
-    html+='<div class="sr-tabs">'+tabs.map(x=>`<button class="sr-tab${tab===x.k?' active':''}" data-srtab="${x.k}">${x.t}</button>`).join("")+'</div>';
+    let html=``;
+    html+='<div class="sr-tabs">'+tabs.map(x=>`<button class="sr-tab${tab===x.k?' active':''}" data-srtab="${x.k}">${x.t}</button>`).join("")+`<button class="head-add" id="${add.id}">${add.t}</button>`+'</div>';
     html+='<div id="sr-note-box" style="display:'+((tab==="note"||tab==="erp")?"block":"none")+'"></div>';
     html+='<div id="sr-review-box" style="display:'+(tab==="review"?"block":"none")+'"></div>';
     html+='<div id="sr-idea-box" style="display:'+(tab==="idea"?"block":"none")+'"></div>';
@@ -2849,7 +2867,7 @@
   }
   function renderProjects(){
     const fNow=flt.projects.f, allP=state.projects, nRun=allP.filter(x=>!x.archived).length, nDone=allP.filter(x=>x.archived).length;
-    let html = `<div class="view-head"><span class="sub">${viewMeta.projects.s}</span><div class="ph-stats">
+    let html = `<div class="view-head"><div class="ph-stats">
       <button data-f="todo" class="${fNow==='todo'?'on':''}">进行中 ${nRun}</button><span>·</span>
       <button data-f="done" class="${fNow==='done'?'on':''}">完成 ${nDone}</button><span>·</span><span>长期周期任务</span></div><button class="head-add" id="pj-open">＋ 新增项目</button></div>`;
 
@@ -3365,6 +3383,7 @@
         item.date=document.getElementById("e-date").value;
         item.time=document.getElementById("e-time").value;
         item.location=document.getElementById("e-loc").value;
+        const ec=document.getElementById("e-code"); if(ec) item.meetNo=ec.value.trim();
         item.title=document.getElementById("e-title").value.trim()||item.title;
         item.note=document.getElementById("e-note").value.trim();
         if(item.notified && (item.notified.m30!==undefined || item.notified.m10!==undefined || item.notified.d1===undefined || item.notified.h1===undefined)) item.notified={d1:false,h1:false,m10:false};
