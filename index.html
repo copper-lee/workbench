@@ -8,10 +8,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="工作台">
-<meta name="theme-color" content="#2563eb">
+<meta name="theme-color" content="#fffffc">
 <meta name="format-detection" content="telephone=no">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M7 12h10M7 8h10M7 16h6' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M7 12h10M7 8h10M7 16h6' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%233f3f3a'/%3E%3Cpath d='M7 12h10M7 8h10M7 16h6' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%233f3f3a'/%3E%3Cpath d='M7 12h10M7 8h10M7 16h6' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <!-- 本工作台为单文件 HTML（localStorage 本地存储方案），可直接作为模板分发给同事，每人数据独立 -->
 <title>个人工作台 · 工作 / 会议 / 备忘 / 灵感</title>
 <style>
@@ -587,6 +587,83 @@
   .modal-body{padding:18px}
   .modal-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--border);background:var(--card)}
   @media(max-width:767px){ .modal-mask{padding:0 0 30px} .modal-box{margin-top:0;max-width:none;border-radius:0;min-height:100vh;border:none} }
+
+  /* ===== v.69 全站重制：暖白底 #FFFFFC / 去蓝 / 发丝线 / 暗红逾期 ===== */
+  :root{--bg:#fffffc;--card:#fffffc;--primary:#3f3f3a;--primary-soft:#f2f2ee;--text:#2b2b28;--muted:#76766f;--border:#e6e6e0;--danger:#9a3b36;--success:#3e7854;--warn:#8f6a35;--radius:8px;--shadow:none}
+  body,.app{background:var(--bg)}
+  .topbar{background:rgba(255,255,252,.94)}
+  .brand svg,.nav-item.active svg{color:var(--text)}
+  .nav-item.active{background:#f0f0ec}
+  .btn:hover,.icon-btn:hover,.icon-btn.sm:hover{background:#f3f3f0;color:var(--text)}
+  .btn-primary:hover{background:#58584f}
+  input:focus,select:focus,textarea:focus{border-color:#b8b8ae;box-shadow:none}
+  .p0{background:#f7ecea;color:var(--danger)}
+  .p1{background:#f5f0e6;color:var(--warn)}
+  .p2,.tag-usr{background:#f1f1ed;color:var(--muted)}
+  .due-over{color:var(--danger)}
+  .cal-cell.today{background:#f2f2ee;border-color:var(--border)}
+  .update-banner,.help-box{background:var(--card)}
+  .rep-sec h3 .dot,.rep-kpi .kpi .n,.rep-narr,.ai-out b,.ai-loading,.ov-card .ov-head svg,.ov-card .ov-more,.ov-stat-go,.ov-meet-item .ov-dot,.side-more,.help-toggle,.erp-link,.rv-file-dl,.update-banner .ub-t b{color:var(--text)}
+  .rep-narr{border-left-color:var(--border)}
+  .ai-sec{border-color:var(--border);background:var(--card)}
+  .seg{gap:18px;border-bottom:1px solid var(--border);padding-bottom:4px;margin-bottom:2px}
+  .seg button,.seg button.active{border:0;border-radius:0;background:transparent;color:var(--muted);padding:6px 2px;font-weight:400}
+  .seg button.active{color:var(--text);border-bottom:2px solid var(--text);font-weight:600}
+  .seg button em{font-style:normal;color:var(--muted);font-size:12px;margin-left:3px}
+  .toolbar .search{margin-left:auto;width:190px;flex:0 0 190px;background:transparent}
+  .sr-tab:hover{background:#f3f3f0}
+  .sr-tab.active{background:transparent;border:0;border-bottom:2px solid var(--text);border-radius:0;color:var(--text)}
+  .add-trigger{border-color:var(--border);color:var(--muted)}
+  .add-trigger:hover{border-color:var(--text);color:var(--text);background:transparent}
+  .list-add{margin-top:12px}
+  .add-hint{color:var(--muted);font-weight:400;font-size:12px}
+  .head-add{margin-left:auto;border:0;background:transparent;color:var(--text);font-size:13.5px;font-weight:600;padding:6px 8px;cursor:pointer;font-family:inherit}
+  .head-add:hover{color:var(--muted)}
+  /* 工作行：右侧 标签 + 日期 + 迷你编辑 */
+  .rowlist .trow{align-items:center;padding:11px 14px}
+  .row-meta{display:flex;align-items:center;gap:14px;margin-left:auto;flex:0 0 auto}
+  .rm-tags{font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .rm-date{font-size:12.5px;color:var(--muted);white-space:nowrap;min-width:58px;text-align:right}
+  .rm-date.over{color:var(--danger);font-weight:600}
+  .rm-date.dim{opacity:.8}
+  .rm-edit{width:24px;height:24px;border:0;background:transparent;color:var(--muted);border-radius:5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+  .rm-edit:hover{background:#f0f0ec;color:var(--text)}
+  .rm-edit svg{width:14px;height:14px}
+  .modal-del{margin-top:10px}
+  /* 会议：固定两列 */
+  .mtg-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  /* 例行工作：Linear 发丝线 */
+  .rt-list{gap:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:12px}
+  .rt-item{border:0;border-bottom:1px solid var(--border);border-radius:0;background:var(--card);padding:11px 12px}
+  .rt-item:last-child{border-bottom:0}
+  .rt-item .rt-icon{color:var(--muted)}
+  .rt-num{background:#f1f1ed;color:var(--muted)}
+  .rt-tag{background:#f1f1ed;color:var(--muted);font-weight:500}
+  .slider{background:#cfcfc7}
+  input:checked + .slider{background:var(--primary)}
+  /* 项目：扁平行 */
+  .proj-row{border-bottom:1px solid var(--border);padding:12px 2px}
+  .proj-row:last-child{border-bottom:0}
+  .pr-head{display:flex;align-items:center;gap:12px}
+  .pr-title{font-size:14.5px;font-weight:600;color:var(--text);flex:1;min-width:0;word-break:break-word}
+  .pr-meta{font-size:12px;color:var(--muted);white-space:nowrap}
+  .pr-acts{display:flex;gap:2px;flex:0 0 auto;opacity:.55}
+  .proj-row:hover .pr-acts{opacity:1}
+  .pr-prog{margin:6px 0 0 18px;padding-left:12px;border-left:1px solid var(--border)}
+  .pr-progt{font-size:12px;color:var(--muted);margin-bottom:4px}
+  .pr-lines{display:flex;flex-direction:column;gap:4px}
+  .pl-item{display:flex;align-items:baseline;gap:10px;font-size:13px;line-height:1.5}
+  .pl-date{color:var(--muted);font-size:12px;flex:0 0 62px;white-space:nowrap}
+  .pl-text{flex:1;min-width:0;color:var(--text);word-break:break-word}
+  .pl-tools{display:flex;gap:2px;flex:0 0 auto;opacity:.45}
+  .pl-item:hover .pl-tools{opacity:1}
+  .pr-more{border:0;background:transparent;color:var(--muted);font-size:12.5px;padding:5px 0;cursor:pointer;font-family:inherit}
+  .pr-more:hover{color:var(--text)}
+  .pr-empty{font-size:12.5px;color:var(--muted)}
+  .ph-stats{margin-left:auto;font-size:12.5px;color:var(--muted);display:flex;gap:8px;align-items:center}
+  .ph-stats button{border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:12.5px;padding:3px 4px;cursor:pointer}
+  .ph-stats button.on{color:var(--text);font-weight:600}
+  @media(max-width:520px){.row-meta{gap:8px}.rm-tags{max-width:96px;overflow:hidden;text-overflow:ellipsis}.pr-meta{display:none}.mtg-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -696,7 +773,7 @@
   "use strict";
   const STORE_KEY = "wb_workbench_data_v1";
   const SEED_FLAG  = "wb_workbench_seeded";
-  const APP_VERSION = "2026.09.28.68"; // 工作台代码版本（每次改功能后由助手递增末位），用于跨设备"自检更新"
+  const APP_VERSION = "2026.09.28.69"; // 工作台代码版本（每次改功能后由助手递增末位），用于跨设备"自检更新"
   const editing = {}; // 正在编辑的条目 id
 
   /* ---------- 工具 ---------- */
@@ -2073,23 +2150,25 @@
   let flt = { tasks:{f:"todo",q:""}, projects:{f:"todo",q:""}, memos:{f:"todo",q:"",g:"note",tab:"note"} };
   function filterBarHtml(scope){
     const f=flt[scope].f;
-    /* 备忘录专属：顶部「备忘 / ERP」分区切换。ERP 是资料不是待办，故隐藏「全部/未完成/已完成」状态栏 */
-    let groupRow="", statusRow=`<div class="seg">
-        <button class="fb ${f==='all'?'active':''}" data-f="all">全部</button>
-        <button class="fb ${f==='todo'?'active':''}" data-f="todo">未完成</button>
-        <button class="fb ${f==='done'?'active':''}" data-f="done">已完成</button>
-      </div>`;
-    if(scope==="memos"){
-      const g=flt.memos.g;
-      if(g==="erp") statusRow="";   // ERP 区没有完成状态，隐藏状态栏；分区切换已在「随记与复盘」顶部 tab
+    let statusRow=`<div class="seg">`;
+    if(scope==="tasks"||scope==="projects"){
+      const arr = scope==="tasks" ? state.tasks.filter(x=>x.type!=="loop") : state.projects;
+      const nTodo = arr.filter(x=> scope==="tasks" ? !(x.archived||x.status==="done") : !x.archived).length;
+      const nDone = arr.filter(x=> scope==="tasks" ? (x.archived||x.status==="done") : !!x.archived).length;
+      statusRow += `<button class="fb ${f==='todo'?'active':''}" data-f="todo">未完成 <em>${nTodo}</em></button>`
+        + `<button class="fb ${f==='done'?'active':''}" data-f="done">已完成 <em>${nDone}</em></button>`
+        + `<button class="fb ${f==='all'?'active':''}" data-f="all">全部</button>`;
+    }else{
+      statusRow += `<button class="fb ${f==='all'?'active':''}" data-f="all">全部</button>`
+        + `<button class="fb ${f==='todo'?'active':''}" data-f="todo">未完成</button>`
+        + `<button class="fb ${f==='done'?'active':''}" data-f="done">已完成</button>`;
     }
-    return `<div class="toolbar no-print" style="display:flex;gap:10px;align-items:center;margin:0 0 12px;flex-wrap:wrap">
-      ${groupRow}
-      ${statusRow}
-      <input class="search" id="search-${scope}" value="${esc(flt[scope].q)}" placeholder="${scope==="memos"&&flt.memos.g==="erp"?"搜索名称 / 账号 / 备注…":"关键词搜索…"}" style="flex:1;min-width:160px;padding:8px 10px;border:1px solid var(--border,#e5e7eb);border-radius:8px;font-size:14px">
-    </div>`;
+    statusRow += `</div>`;
+    if(scope==="memos" && flt.memos.g==="erp") statusRow="";
+    const ph = (scope==="memos"&&flt.memos.g==="erp") ? "搜索名称 / 账号 / 备注…" : "⊘ 搜索";
+    return `<div class="toolbar no-print">${statusRow}<input class="search" id="search-${scope}" value="${esc(flt[scope].q)}" placeholder="${ph}" style="padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:14px"></div>`;
   }
-  function wireFilter(scope, rerender, onGroup){
+    function wireFilter(scope, rerender, onGroup){
     const root=document.getElementById("view-"+scope);
     root.querySelectorAll(".fb[data-g]").forEach(b=>b.onclick=()=>{
       flt[scope].g=b.getAttribute("data-g");
@@ -2142,36 +2221,69 @@
     const s = taskSubText(x, overdue);
     return s ? `<div class="item-sub">${s}</div>` : '';
   }
+  function taskRowTags(x){
+    const parts=[]; if(x.flash) parts.push("突发");
+    String(x.tags||"").split(/[,，]/).map(s=>s.trim()).filter(Boolean).forEach(s=>parts.push(s));
+    return parts.length ? `<span class="rm-tags">${esc(parts.join(","))}</span>` : "";
+  }
+  function taskRowDate(x){
+    const t=todayStr(), done=(x.status==="done"||x.archived);
+    let s, cls="rm-date";
+    if(!x.due) s="未设期限";
+    else if(!done && x.due<t){ s="逾期 "+x.due.slice(5); cls+=" over"; }
+    else if(x.due===t) s="今天";
+    else s=x.due.slice(5);
+    if(done) cls+=" dim";
+    return `<span class="${cls}">${esc(s)}</span>`;
+  }
   function taskCard(x){
     const t = todayStr();
     const overdue = x.status!=='done' && x.due && x.due<t;
-    if(editing[x.id]){
-      return `<div class="trow editing"><div class="edit-box">
-        <input id="e-title" value="${esc(x.title)}">
-        <label class="ck-line"><input type="checkbox" id="e-flash"${x.flash?' checked':''}> 突发事项</label>
-        <div class="form-grid" id="e-due-field"><input id="e-due" type="date" value="${esc(x.due||'')}"></div>
-        <label class="ck-line" id="e-remind-field"><input type="checkbox" id="e-remind"${x.remind?' checked':''}> 单次提醒</label>
-        <div class="form-grid" id="e-start-field-edit"><input id="e-start" type="date" value="${esc(x.start||'')}" placeholder="开始日期"></div>
-        <div id="e-note-field"><input id="e-note" value="${esc(x.note||'')}" placeholder="备注"></div>
-        <input id="e-tags" value="${esc(x.tags||'')}" placeholder="标签（逗号分隔）">
-        <div class="edit-actions"><button class="btn" data-cancel="${x.id}">取消</button><button class="btn btn-primary" data-save="tasks:${x.id}">保存</button></div>
-      </div></div>`;
-    }
     const done=(x.status==="done"||x.archived);
     return `<div class="trow ${done?'done':''}"><div class="item-row">
       <div class="ck ${done?'done':''}" data-done="${x.id}">${done?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>':''}</div>
-      <div class="item-main">
-        <div class="item-title" style="${overdue?'color:var(--danger)':''}">${esc(x.title)}${x.remind?'<span class="tag p2" style="margin-left:6px">提醒</span>':''}${x.flash?'<span class="tag" style="margin-left:6px;background:#fff0e6;color:#d9480f;border-color:#ffd8a8">突发事项</span>':''}</div>
-        <div class="item-sub">${taskSubText(x, overdue)}</div>
-      </div>
-      <div class="item-actions">
-        ${state.settings.wxWebhook&&x.status!=='done'?`<button class="icon-btn" data-wxpush="${x.id}" title="推送到群机器人"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></button>`:''}
-        <button class="icon-btn" data-edit="${x.id}" title="编辑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4z"/></svg></button>
-        <button class="icon-btn danger" data-del="tasks:${x.id}" title="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>
+      <div class="item-main"><div class="item-title"${overdue?' style="color:var(--danger)"':''}>${esc(x.title)}</div></div>
+      <div class="row-meta">
+        ${taskRowTags(x)}
+        ${taskRowDate(x)}
+        <button class="rm-edit" data-tedit="${x.id}" title="编辑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4z"/></svg></button>
       </div>
     </div></div>`;
   }
-  function taskFormHtml(){
+  function taskEditFormHtml(x){
+    return `<div class="form-grid"><div class="field" style="grid-column:1/-1"><label>事项</label><input id="e-title" value="${esc(x.title)}"></div>
+      <div class="field"><label>标签</label><input id="e-tags" value="${esc(x.tags||'')}"></div></div>
+      <label class="ck-line"><input type="checkbox" id="e-flash"${x.flash?' checked':''}> 突发事项</label>
+      <label class="ck-line" id="e-remind-field"><input type="checkbox" id="e-remind"${x.remind?' checked':''}> 单次提醒</label>
+      <div class="form-grid"><div class="field" id="e-due-field"><label>到期日</label><input id="e-due" type="date" value="${esc(x.due||'')}"></div>
+        <div class="field" id="e-start-field-edit"><label>开始日期</label><input id="e-start" type="date" value="${esc(x.start||'')}"></div></div>
+      <div class="field" id="e-note-field"><label>备注</label><input id="e-note" value="${esc(x.note||'')}"></div>
+      <button type="button" class="btn btn-danger modal-del" id="te-del">删除这条工作</button>`;
+  }
+  function openTaskEdit(id){
+    const x=state.tasks.find(y=>y.id===id); if(!x) return;
+    openAddModal("编辑工作", taskEditFormHtml(x), ()=>{
+      const title=document.getElementById("e-title").value.trim();
+      if(!title){ toast("请填写事项"); return false; }
+      const fl=document.getElementById("e-flash").checked;
+      x.title=title; x.flash=fl;
+      if(fl){ x.due=""; x.start=""; x.remind=false; x.note=""; }
+      else{
+        x.due=document.getElementById("e-due").value;
+        x.remind=document.getElementById("e-remind").checked;
+        x.start=x.remind?"":(document.getElementById("e-start").value||x.start||x.created||todayStr());
+        x.note=document.getElementById("e-note").value.trim();
+      }
+      x.tags=document.getElementById("e-tags").value.trim();
+      save(); renderAll(); toast("已保存");
+    }, "保存");
+    const del=document.getElementById("te-del");
+    if(del) del.onclick=()=>{ if(confirm("确定删除这条工作？")){ state.tasks=state.tasks.filter(y=>y.id!==id); markTomb(id); save(); closeAddModal(); renderAll(); toast("已删除"); } };
+    const ef=document.getElementById("e-flash"), er=document.getElementById("e-remind");
+    if(ef) ef.onchange=updateEFlashFields; if(er) er.onchange=updateEFlashFields;
+    updateEFlashFields();
+  }
+    function taskFormHtml(){
     return `<div class="form-grid">
         <div class="field"><label>事项</label><input id="tt-title" placeholder="要做什么？"></div>
         <div class="field"><label>标签</label><input id="tt-tags" placeholder="如：寄售,库存,回款"></div>
@@ -2200,10 +2312,9 @@
     updateFlashFields();
   }
   function renderTasks(){
-    let html = `<div class="view-head"><span class="sub">${viewMeta.tasks.s}</span><button class="btn btn-ghost" data-go="routines" style="margin-left:auto">⚙ 配置例行工作</button></div>`;
+    let html = `<div class="view-head"><span class="sub">${viewMeta.tasks.s}</span><button class="head-add" id="tt-open">＋ 添加工作</button></div>`;
     html += filterBarHtml("tasks");
     html += `<div id="task-list"></div>`;
-    html += `<button class="add-trigger list-add" id="tt-open">＋ 添加工作</button>`;
     document.getElementById("view-tasks").innerHTML = mobileBannerHtml() + html;
     const ttOpen=document.getElementById("tt-open");
     if(ttOpen) ttOpen.onclick=()=>{
@@ -2224,12 +2335,11 @@
       }, "添加");
       wireTaskForm();
     };
-    const goBtn=document.querySelector("#view-tasks [data-go='routines']");
-    if(goBtn) goBtn.onclick=()=>setView("routines");
     wireFilter("tasks", renderTaskList);
     renderTaskList();
   }
-  function renderTaskList(){
+
+    function renderTaskList(){
     const box=document.getElementById("task-list"); if(!box) return;
     const f=flt.tasks.f, q=flt.tasks.q.toLowerCase();
     let base=[...state.tasks].filter(x=> x.type!=="loop");
@@ -2240,6 +2350,7 @@
     if(!base.length){ box.innerHTML='<div class="card empty">没有符合条件的工作</div>'; return; }
     box.innerHTML = `<div class="rowlist">` + base.map(x=>taskCard(x)).join("") + `</div>`;
     bindItemEvents(box);
+    box.querySelectorAll("[data-tedit]").forEach(b=>b.onclick=()=>openTaskEdit(b.getAttribute("data-tedit")));
     const eFlash=box.querySelector("#e-flash");
     if(eFlash){ eFlash.onchange=updateEFlashFields; updateEFlashFields(); }
   }
@@ -2300,7 +2411,7 @@
       </div>`;
   }
   function renderMeetings(){
-    let html = `<div class="view-head"><span class="sub">${viewMeta.meetings.s}</span></div>`;
+    let html = `<div class="view-head"><span class="sub">${viewMeta.meetings.s}</span><button class="head-add" id="m-open">＋ 添加会议</button></div>`;
 
     if(!state.meetings.length){
       html += `<div class="card empty">还没有会议记录</div>`;
@@ -2316,7 +2427,6 @@
       html += `<div class="mtg-grid">`; past.forEach(x=>{ html += meetingCard(x, true); }); html += `</div>`;
       html += `</details>`;
     }
-    html += `<button class="add-trigger list-add" id="m-open">＋ 添加会议</button>`;
     document.getElementById("view-meetings").innerHTML = mobileBannerHtml() + html;
     const addBtn=document.getElementById("m-open");
     if(addBtn) addBtn.onclick=()=>{
@@ -2624,25 +2734,24 @@
     if(editing["progedit:"+key]){
       const parts=String(p.t||"").split(" ");
       const dp=parts[0]||todayStr(), tp=parts[1]||"";
-      return `<li class="pp-edit"><div class="form-grid">
+      return `<div class="pl-edit"><div class="form-grid">
         <input id="pge-date-${safe}" type="date" value="${esc(dp)}" title="进度日期">
         <input id="pge-time-${safe}" type="time" value="${esc(tp)}" title="进度时间">
         </div>
         <textarea id="pge-text-${safe}" placeholder="细化进度内容…">${esc(p.text||"")}</textarea>
         <div class="edit-actions"><button class="btn" data-peditcancel="${esc(key)}">取消</button><button class="btn btn-primary" data-peditsave="${esc(key)}">保存</button></div>
-      </li>`;
+      </div>`;
     }
-    return `<li><span class="pp-row">
-      <span class="ppt">${esc(p.t)}</span>
-      <span class="pp-txt">${esc(p.text||"")}</span>
-      <span class="pp-tools">
+    return `<div class="pl-item"><span class="pl-date" title="${esc(p.t)}">${esc(String(p.t||"").slice(5,10))}</span>
+      <span class="pl-text">${esc(p.text||"")}</span>
+      <span class="pl-tools">
         <button class="icon-btn sm" data-pedit="${esc(key)}" title="编辑该条进度"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4z"/></svg></button>
         <button class="icon-btn sm danger" data-pdelprog="${esc(key)}" title="删除该条进度"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>
-      </span></span></li>`;
+      </span></div>`;
   }
-  function projCard(x){
+    function projCard(x){
     if(editing[x.id]){
-      return `<div class="card"><div class="edit-box">
+      return `<div class="proj-row"><div class="edit-box">
         <input id="e-title" value="${esc(x.title)}">
         <div class="form-grid"><input id="e-date" type="date" value="${esc(x.date||'')}"><input id="e-note" value="${esc(x.note||'')}" placeholder="项目说明"></div>
         <div class="edit-actions"><button class="btn" data-cancel="${x.id}">取消</button><button class="btn btn-primary" data-save="projects:${x.id}">保存</button></div>
@@ -2650,19 +2759,17 @@
     }
     const prog = x.progress || [];
     const showAll = editing["allprog:"+x.id];
-    // 统一按「进度时间」倒序：时间最新的在最上面；收起时只保留时间最新的一条（不看登记先后）
     const order = progIdxByTime(prog);
-    const last = prog.length ? prog[order[0]] : null; // 「最近更新」取时间最新的一条
-    let progHtml;
+    const last = prog.length ? prog[order[0]] : null;
+    let progHtml="";
     if(prog.length){
       const visible = showAll ? order : order.slice(0,1);
       const li = visible.map(i=> progLi(prog[i], x.id, i)).join("");
-      const headTxt = showAll ? ('全部进度（'+prog.length+' 条）') : ('最新进度（共 '+prog.length+' 条，仅显示日期最新一条）');
-      progHtml = `<div class="proj-prog"><div class="pp-t">${headTxt}</div><ul class="pp-list">${li}</ul>`
-        + (prog.length>1 ? `<button class="btn btn-ghost" data-pall="${x.id}" style="margin-top:8px">${showAll?'收起':'展开全部 '+prog.length+' 条进度'}</button>` : '')
+      progHtml = `<div class="pr-prog">${showAll?'<div class="pr-progt">全部进度（'+prog.length+' 条）</div>':''}<div class="pr-lines">${li}</div>`
+        + (prog.length>1 ? `<button class="pr-more" data-pall="${x.id}" title="${showAll?'收起':'仅显示日期最新一条'}">${showAll?'收起':'▸ 展开全部 '+prog.length+' 条（按时间倒序）'}</button>` : '')
         + `</div>`;
     }else{
-      progHtml = `<div class="proj-prog"><div class="pp-t">尚未登记进度，点击「+」登记最新进展</div></div>`;
+      progHtml = `<div class="pr-prog"><div class="pr-empty">尚未登记进度</div></div>`;
     }
     let form="";
     if(editing["prog:"+x.id]){
@@ -2671,22 +2778,18 @@
         <div class="edit-actions"><button class="btn" data-pcancel="${x.id}">取消</button><button class="btn btn-primary" data-psave="${x.id}">保存进度</button></div>
       </div>`;
     }
-    return `<div class="card"><div class="item-row">
-      <div class="item-main">
-        <div class="item-title">${esc(x.title)}</div>
-        ${x.date?`<div class="item-sub">项目日期：${esc(x.date)}</div>`:''}
-        ${x.note?`<div class="item-sub">${esc(x.note)}</div>`:''}
-        <div class="item-sub" style="font-size:12px">创建于 ${esc(x.created||'')}${last?(' · 最近更新 '+esc(last.t)):''}</div>
-      </div>
-      <div class="item-actions">
-        <button class="icon-btn" data-preg="${x.id}" title="登记进度"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
-        <button class="icon-btn" data-edit="${x.id}" title="编辑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4z"/></svg></button>
-        <button class="icon-btn" data-parch="${x.id}" title="归档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></svg></button>
-        <button class="icon-btn danger" data-pdel="${x.id}" title="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>
+    const meta=`已登记 ${prog.length} 条进展${last?(' · 最近更新 '+esc(String(last.t).slice(5,10))):''}`;
+    return `<div class="proj-row"><div class="pr-head">
+      <div class="pr-title">${esc(x.title)}</div><div class="pr-meta">${meta}</div>
+      <div class="pr-acts">
+        <button class="icon-btn sm" data-preg="${x.id}" title="登记进度"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button class="icon-btn sm" data-edit="${x.id}" title="编辑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4z"/></svg></button>
+        <button class="icon-btn sm" data-parch="${x.id}" title="归档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></svg></button>
+        <button class="icon-btn sm danger" data-pdel="${x.id}" title="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>
       </div>
     </div>${progHtml}${form}</div>`;
   }
-  function projectFormHtml(){
+    function projectFormHtml(){
     return `<div class="form-grid">
         <div class="field" style="grid-column:1/-1"><label>项目名称</label><input id="pj-title" placeholder="如：医院寄售系统对接"></div>
         <div class="field"><label>项目日期</label><input id="pj-date" type="date"></div>
@@ -2694,11 +2797,13 @@
       <div class="field" style="margin-bottom:10px"><label>项目说明</label><input id="pj-note" placeholder="目标 / 范围 / 关键节点"></div>`;
   }
   function renderProjects(){
-    let html = `<div class="view-head"><span class="sub">${viewMeta.projects.s}</span></div>`;
-    html += filterBarHtml("projects");
+    const fNow=flt.projects.f, allP=state.projects, nRun=allP.filter(x=>!x.archived).length, nDone=allP.filter(x=>x.archived).length;
+    let html = `<div class="view-head"><span class="sub">${viewMeta.projects.s}</span><div class="ph-stats">
+      <button data-f="todo" class="${fNow==='todo'?'on':''}">进行中 ${nRun}</button><span>·</span>
+      <button data-f="done" class="${fNow==='done'?'on':''}">完成 ${nDone}</button><span>·</span><span>长期周期任务</span></div></div>`;
 
     html += `<div id="project-list"></div>`;
-    html += `<button class="add-trigger list-add" id="pj-open">＋ 新增项目</button>`;
+    html += `<button class="add-trigger list-add" id="pj-open">＋ 新增项目 <span class="add-hint">· 进度按「进度时间」倒序，收起只显示日期最新一条</span></button>`;
     document.getElementById("view-projects").innerHTML = mobileBannerHtml() + html;
     const add=document.getElementById("pj-open");
     if(add) add.onclick=()=>{
@@ -2709,6 +2814,7 @@
         save(); renderAll(); toast("已新增项目");
       }, "新增");
     };
+    document.querySelectorAll("#view-projects .ph-stats [data-f]").forEach(b=>b.onclick=()=>{ flt.projects.f=b.getAttribute("data-f"); renderProjects(); });
     wireFilter("projects", renderProjectList);
     renderProjectList();
   }
@@ -2726,29 +2832,23 @@
     let h="";
     if(!active.length && !arch.length){ h='<div class="card empty">没有符合条件的项目</div>'; }
     if(active.length){
-      h += `<div class="sub-head">进行中项目<small>${active.length} 个</small></div>`;
       active.forEach(x=> h += projCard(x));
     }
     if(arch.length){
       const totalProg = arch.reduce((s,p)=>s+(p.progress?p.progress.length:0),0);
-      h += `<div class="sub-head">已完成项目<small>${arch.length} 个 · 共 ${totalProg} 条进度记录</small></div>`;
       arch.forEach(x=>{
         const prog = x.progress||[];
         let progHtml="";
         if(prog.length){
           const li = progIdxByTime(prog).map(i=> progLi(prog[i], x.id, i)).join("");
-          progHtml = `<div class="proj-prog"><div class="pp-t">全部进度（${prog.length} 条）</div><ul class="pp-list">${li}</ul></div>`;
+          progHtml = `<div class="pr-prog"><div class="pr-progt">全部进度（${prog.length} 条）</div><div class="pr-lines">${li}</div></div>`;
         }
-        h += `<div class="card"><div class="item-row">
-          <div class="item-main">
-            <div class="item-title" style="text-decoration:line-through;color:var(--muted)">${esc(x.title)}</div>
-            ${x.date?`<div class="item-sub">项目日期：${esc(x.date)}</div>`:''}
-            ${x.note?`<div class="item-sub">${esc(x.note)}</div>`:''}
-            <div class="item-sub" style="font-size:12px">创建于 ${esc(x.created||'')}</div>
-          </div>
-          <div class="item-actions">
-            <button class="icon-btn" data-prestore="${x.id}" title="恢复到项目"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
-            <button class="icon-btn danger" data-pdel="${x.id}" title="彻底删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>
+        h += `<div class="proj-row"><div class="pr-head">
+          <div class="pr-title" style="text-decoration:line-through;color:var(--muted)">${esc(x.title)}</div>
+          <div class="pr-meta">已登记 ${prog.length} 条进展</div>
+          <div class="pr-acts">
+            <button class="icon-btn sm" data-prestore="${x.id}" title="恢复到项目"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+            <button class="icon-btn sm danger" data-pdel="${x.id}" title="彻底删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>
           </div>
         </div>${progHtml}</div>`;
       });
