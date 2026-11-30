@@ -109,6 +109,7 @@
     font-size:12.5px;text-align:center;cursor:pointer;font-family:inherit;padding:6px 0;
   }
   .view-head{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
+  .view-head .head-add{margin-left:auto}
   .view-head h2{font-size:18px;margin:0}
   .view-head .sub{color:var(--muted);font-size:13px}
   .sub-head{display:flex;align-items:baseline;gap:10px;margin:18px 2px 10px;font-size:16px;font-weight:700}
@@ -664,7 +665,7 @@
   .pr-more{border:0;background:transparent;color:var(--muted);font-size:12.5px;padding:5px 0;cursor:pointer;font-family:inherit}
   .pr-more:hover{color:var(--text)}
   .pr-empty{font-size:12.5px;color:var(--muted)}
-  .ph-stats{margin-left:auto;font-size:12.5px;color:var(--muted);display:flex;gap:8px;align-items:center}
+  .ph-stats{font-size:12.5px;color:var(--muted);display:flex;gap:8px;align-items:center}
   .ph-stats button{border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:12.5px;padding:3px 4px;cursor:pointer}
   .ph-stats button.on{color:var(--text);font-weight:600}
   @media(max-width:520px){.row-meta{gap:8px}.rm-tags{max-width:96px;overflow:hidden;text-overflow:ellipsis}.pr-meta{display:none}.mtg-grid{grid-template-columns:1fr}}
@@ -775,7 +776,7 @@
   "use strict";
   const STORE_KEY = "wb_workbench_data_v1";
   const SEED_FLAG  = "wb_workbench_seeded";
-  const APP_VERSION = "2026.09.28.71"; // 工作台代码版本（每次改功能后由助手递增末位），用于跨设备"自检更新"
+  const APP_VERSION = "2026.09.28.72"; // 工作台代码版本（每次改功能后由助手递增末位），用于跨设备"自检更新"
   const editing = {}; // 正在编辑的条目 id
 
   /* ---------- 工具 ---------- */
@@ -2152,7 +2153,7 @@
   /* 首页为「工作总览」；「日历」板块含代办甘特图 + 会议日历（见 renderCalendar） */
 
   /* ---------- 通用筛选 / 搜索工具条 ---------- */
-  let flt = { tasks:{f:"todo",q:""}, projects:{f:"todo",q:""}, memos:{f:"todo",q:"",g:"note",tab:"note"} };
+  let flt = { tasks:{f:"todo",q:""}, projects:{f:"todo",q:""}, meetings:{f:"todo",q:""}, memos:{f:"todo",q:"",g:"note",tab:"note"} };
   function filterBarHtml(scope, addHtml){
     const f=flt[scope].f;
     let statusRow=`<div class="seg">`;
@@ -2440,7 +2441,7 @@
       if(x.notified && (x.notified.m30!==undefined || x.notified.m10!==undefined || x.notified.d1===undefined || x.notified.h1===undefined)) x.notified={d1:false,h1:false,m10:false};
       save(); renderAll(); toast("已保存");
     }, "保存");
-    wireLocCode("e-loc", "e-code");
+    wireLocCode("e-loc", "e-code-field");
     const del=document.getElementById("md-del");
     if(del) del.onclick=()=>{
       if(confirm("确定删除这条会议？")){
@@ -2477,22 +2478,21 @@
     return (loc&&loc.value==="线上会议"&&el)?el.value.trim():"";
   }
   function renderMeetings(){
-    let html = `<div class="view-head"></div>`;
-
-    if(!state.meetings.length){
-      html += `<div class="mtg-group"><div class="sub-head">待开 <small>0 场</small><button class="head-add" id="m-open">＋ 添加会议</button></div></div><div class="card empty">还没有会议记录</div>`;
-    }else{
-      const pending = state.meetings.filter(x=>!meetingPast(x)).sort((a,b)=> ((a.date||"")+(a.time||"")).localeCompare((b.date||"")+(b.time||"")));
-      const past = state.meetings.filter(x=> meetingPast(x)).sort((a,b)=> ((b.date||"")+(b.time||"")).localeCompare((a.date||"")+(b.time||"")));
-      html += `<div class="mtg-group"><div class="sub-head">待开 <small>${pending.length} 场</small><button class="head-add" id="m-open">＋ 添加会议</button></div>`;
-      if(!pending.length) html += `<div class="card empty">暂无待开会议</div>`;
-      html += `<div class="mtg-grid">`; pending.forEach(x=>{ html += meetingCard(x, false); }); html += `</div>`;
-      html += `</div>`;
-      html += `<details class="mtg-group done-grp"><summary class="sub-head">已完成 <small>${past.length} 场 · 点击展开</small></summary>`;
-      if(!past.length) html += `<div class="card empty">暂无已结束的会议</div>`;
-      html += `<div class="mtg-grid">`; past.forEach(x=>{ html += meetingCard(x, true); }); html += `</div>`;
-      html += `</details>`;
-    }
+    const mf = (flt.meetings && flt.meetings.f) || "todo";
+    const pending = state.meetings.filter(x=>!meetingPast(x)).sort((a,b)=> ((a.date||"")+(a.time||"")).localeCompare((b.date||"")+(b.time||"")));
+    const past = state.meetings.filter(x=> meetingPast(x)).sort((a,b)=> ((b.date||"")+(b.time||"")).localeCompare((a.date||"")+(a.time||"")));
+    /* 顶部统一状态行：待开 / 已完成（与工作、项目板块同一水平位置），新增按钮在行末 */
+    let html = `<div class="toolbar no-print"><div class="seg">
+      <button class="fb ${mf==='todo'?'active':''}" data-f="todo">待开 <em>${pending.length} 场</em></button>
+      <button class="fb ${mf==='done'?'active':''}" data-f="done">已完成 <em>${past.length} 场</em></button>
+      <button class="head-add" id="m-open">＋ 添加会议</button></div>
+      <input class="search" id="search-meetings" value="${esc((flt.meetings&&flt.meetings.q)||'')}" placeholder="⊘ 搜索" style="padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:14px"></div>`;
+    const mq = ((flt.meetings&&flt.meetings.q)||"").toLowerCase();
+    const show = (mf==="done" ? past : pending).filter(x=> !mq || (x.title||"").toLowerCase().includes(mq) || (x.note||"").toLowerCase().includes(mq));
+    html += `<div class="mtg-group"><div class="mtg-grid">`;
+    if(!show.length) html += `<div class="card empty">${mf==="done"?"暂无已结束的会议":"暂无待开会议"}</div>`;
+    show.forEach(x=>{ html += meetingCard(x, mf==="done"); });
+    html += `</div></div>`;
     document.getElementById("view-meetings").innerHTML = mobileBannerHtml() + html;
     const addBtn=document.getElementById("m-open");
     if(addBtn) addBtn.onclick=()=>{
@@ -2502,11 +2502,11 @@
         state.meetings.push({id:uid(), date:document.getElementById("m-date").value, time:document.getElementById("m-time").value, location:document.getElementById("m-loc").value, meetNo:meetingLocCode("m-code"), title, note:document.getElementById("m-note").value.trim(), notified:{d1:false,h1:false,m10:false}, created:todayStr()});
         save(); renderAll(); toast("已记录");
       }, "添加");
-      wireLocCode("m-loc", "m-code");
+      wireLocCode("m-loc", "m-code-field");
     };
+    wireFilter("meetings", ()=>renderMeetings());
     bindItemEvents(document.getElementById("view-meetings"));
   }
-
   /* ---------- 随记与复盘（四子栏统一入口） ----------
      随记 / 工作复盘 / ERP / 工作灵感。原备忘/灵感/复盘三个板块合并至此，
      各子渲染器保留原有逻辑，仅写入 view-memos 内对应子容器。 */
