@@ -243,6 +243,19 @@
   .cal-chip.done{background:#eef1f4;color:#9aa3ad;text-decoration:line-through}
   .cal-empty{color:var(--muted);font-size:12px;text-align:center;padding:6px 0}
   /* 会议情况：待开 / 已完成 分组 */
+  /* 会议 Bento 白卡网格（去色 · 蓝灰单色） */
+  .mtg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-bottom:4px}
+  .mtg-bento{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;display:flex;gap:12px;box-shadow:var(--shadow)}
+  .mtg-bento.done{opacity:.62}
+  .mb-date{flex:0 0 56px;width:56px;text-align:center;background:var(--primary-soft);border:1px solid #d6e4ff;border-radius:10px;padding:8px 4px;color:var(--primary)}
+  .mb-date .mb-d{font-size:22px;font-weight:800;line-height:1.1}
+  .mb-date .mb-m{font-size:11px;color:var(--muted);margin-top:2px}
+  .mb-date.done{background:var(--bg,#f1f5f9);border-color:var(--border);color:var(--muted)}
+  .mb-body{flex:1;min-width:0}
+  .mb-title{font-size:14px;font-weight:600;line-height:1.4;word-break:break-word}
+  .mb-line{font-size:12px;color:var(--muted);margin-top:5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .mb-tag{display:inline-block;border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-size:11px;color:var(--muted);background:var(--bg,#f8fafc)}
+  .mb-acts{display:flex;gap:4px;margin-top:8px}
   .mtg-group{margin-top:6px}
   details.mtg-group > summary{list-style:none;cursor:pointer}
   details.mtg-group > summary::-webkit-details-marker{display:none}
@@ -303,6 +316,21 @@
   .seg{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
   .seg button{border:1px solid var(--border);background:#fff;border-radius:999px;padding:7px 14px;font-size:13.5px;cursor:pointer;color:var(--muted);font-family:inherit}
   .seg button.active{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600}
+  /* 随记与复盘：四子栏 + 工作复盘合集 */
+  .sr-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;border-bottom:1px solid var(--border);padding-bottom:8px}
+  .sr-tab{background:transparent;border:1px solid transparent;border-radius:8px;padding:8px 14px;font-size:14px;cursor:pointer;color:var(--muted);font-family:inherit}
+  .sr-tab:hover{background:var(--primary-soft)}
+  .sr-tab.active{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600}
+  .rv-sec{margin-bottom:14px}
+  .rv-sec-t{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;letter-spacing:.02em}
+  .rv-sec-b{font-size:14px;line-height:1.7;white-space:pre-wrap;word-break:break-word;background:var(--bg,#f8fafc);border:1px solid var(--border);border-radius:8px;padding:10px 12px}
+  .rv-empty{font-size:13px;color:var(--muted);padding:8px 0}
+  .rv-files{display:flex;flex-direction:column;gap:6px}
+  .rv-file{display:flex;align-items:center;gap:10px;font-size:13px;border:1px solid var(--border);border-radius:8px;padding:6px 10px}
+  .rv-file-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rv-file-size{color:var(--muted);font-size:12px}
+  .rv-file-dl{color:var(--primary);text-decoration:none;cursor:pointer}
+  .rv-file-del{background:transparent;border:none;color:var(--danger);font-size:18px;cursor:pointer;line-height:1}
   /* 工作总览 */
   .ov-welcome{background:linear-gradient(135deg,var(--primary-soft) 0%,#f0f7ff 100%);border:1px solid #d6e4ff;border-radius:var(--radius);padding:18px;margin-bottom:14px}
   .ov-welcome .ov-date{font-size:13px;color:var(--muted);margin-bottom:4px}
@@ -319,6 +347,13 @@
   .sync-guide .sg-t{font-size:14px;font-weight:700;color:#92400e}
   .sync-guide .sg-s{font-size:12.5px;color:#a16207;line-height:1.5;margin-top:2px}
   .sync-guide .sg-btn{font-size:13px;font-weight:600;color:var(--primary);white-space:nowrap;flex:0 0 auto}
+  /* 三张汇总卡（Linear 克制风，可点击跳转） */
+  .ov-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+  .ov-stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;cursor:pointer;transition:border-color .15s,background .15s}
+  .ov-stat:hover{border-color:var(--primary);background:var(--primary-soft)}
+  .ov-stat-l{font-size:13px;color:var(--muted);margin-bottom:6px}
+  .ov-stat-n{font-size:28px;font-weight:800;color:var(--text);line-height:1.1}
+  .ov-stat-go{font-size:12px;color:var(--primary);margin-top:8px}
   .ov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:14px}
   .ov-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
   .ov-card .ov-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:15px;font-weight:700}
@@ -379,7 +414,6 @@
     .sidebar,.topbar,.mobile-tab,.sync-badge,.rightbar,.db-mobile{display:none !important}
     .app{display:block;max-width:none}
     .view{display:none !important}
-    #view-summary.view{display:block !important}
     body{background:#fff}
     .main-body{display:block;padding:0}
     .main{padding:0}
@@ -537,13 +571,10 @@
   <aside class="sidebar">
     <div class="brand">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-      <span>个人工作台</span>
+      <span id="brandName">工作台</span>
     </div>
     <button class="nav-item active" data-view="overview">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>工作总览
-    </button>
-    <button class="nav-item" data-view="calendar">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h8M8 18h8"/></svg>日历
     </button>
     <button class="nav-item" data-view="tasks">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>工作
@@ -557,14 +588,7 @@
     <button class="nav-item" data-view="projects">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>项目管理
     </button>
-        <button class="nav-item" data-view="memos">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/></svg>备忘录
-    </button>
-    <button class="nav-item" data-view="ideas">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>灵感库
-    </button>
-    <button class="nav-item" data-view="summary">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6a1 1 0 0 1 1 1v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2V3a1 1 0 0 1 1-1z"/><path d="M9 14l2 2 4-4"/></svg>AI 复盘
+        <button class="nav-item" data-view="memos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/></svg>随记与复盘
     </button>
     <div class="spacer"></div>
     <button class="nav-item" data-view="settings">
@@ -574,7 +598,7 @@
 
   <div class="main">
     <header class="topbar">
-      <div class="title" id="viewTitle">日历</div>
+      <div class="title" id="viewTitle">工作总览</div>
       <span class="sync-badge" id="syncBadge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span class="sb-text">本地存储</span>
       </span>
@@ -596,14 +620,11 @@
     <div class="main-body">
       <div class="views">
         <section class="view active" id="view-overview"></section>
-        <section class="view" id="view-calendar"></section>
         <section class="view" id="view-routines"></section>
         <section class="view" id="view-tasks"></section>
         <section class="view" id="view-meetings"></section>
         <section class="view" id="view-projects"></section>
         <section class="view" id="view-memos"></section>
-        <section class="view" id="view-ideas"></section>
-        <section class="view" id="view-summary"></section>
         <section class="view" id="view-settings"></section>
       </div>
       <aside class="rightbar" id="rightbar">
@@ -618,10 +639,8 @@
 <nav class="mobile-tab">
   <button data-view="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>总览</button>
   <button data-view="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>工作</button>
-  <button data-view="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h8M8 18h8"/></svg>日历</button>
   <button data-view="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>项目</button>
-  <button data-view="memos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/></svg>备忘</button>
-  <button data-view="ideas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>灵感</button>
+  <button data-view="memos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/></svg>随记</button>
   <button data-more="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="1.5"/><circle cx="12" cy="6" r="1.5"/><circle cx="19" cy="6" r="1.5"/><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="5" cy="18" r="1.5"/><circle cx="12" cy="18" r="1.5"/><circle cx="19" cy="18" r="1.5"/></svg>更多</button>
 </nav>
 
@@ -644,7 +663,7 @@
   "use strict";
   const STORE_KEY = "wb_workbench_data_v1";
   const SEED_FLAG  = "wb_workbench_seeded";
-  const APP_VERSION = "2026.09.28.65"; // 工作台代码版本（每次改功能后由助手递增末位），用于跨设备"自检更新"
+  const APP_VERSION = "2026.09.28.66"; // 工作台代码版本（每次改功能后由助手递增末位），用于跨设备"自检更新"
   const editing = {}; // 正在编辑的条目 id
 
   /* ---------- 工具 ---------- */
@@ -1102,7 +1121,7 @@
   let _pushTimer=null;
   let _snap=null;   // 上次保存的 state JSON 快照，用于检测"内容真正变化"的条目并打 updatedAt（双向同步合并用）
   function save(){
-    const ARRAYS=['tasks','meetings','memos','ideas','projects','routines','misc','aiReviews'];
+    const ARRAYS=['tasks','meetings','memos','ideas','projects','routines','misc','aiReviews','reviews'];
     if(_snap){
       let prev={};
       try{ prev=JSON.parse(_snap); }catch(e){ prev={}; }
@@ -1131,6 +1150,11 @@
       _pushTimer=setTimeout(autoEnabled()?autoSync:pushSync, autoEnabled()?1500:1200);
     }
   }
+  function applyBrandName(){
+    const el=document.getElementById("brandName");
+    if(el) el.textContent=(state.settings&&state.settings.workbenchName)||"工作台";
+    document.title=((state.settings&&state.settings.workbenchName)||"工作台")+" · 个人工作台";
+  }
   function toast(msg){
     const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show");
     clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("show"),1900);
@@ -1147,7 +1171,7 @@
       localStorage.setItem(SEED_FLAG,"1");
       toast("已从内置快照恢复你的工作数据");
     }else{
-      state = { tasks:[], meetings:[], memos:[], ideas:[], projects:[], routines:[], misc:[], settings:{ wxWebhook:"",wxChannel:"wx" } };
+      state = { tasks:[], meetings:[], memos:[], ideas:[], projects:[], routines:[], misc:[], reviews:[], settings:{ wxWebhook:"",wxChannel:"wx" } };
       if(!localStorage.getItem(SEED_FLAG)){
         seed();
         localStorage.setItem(SEED_FLAG,"1");
@@ -1155,6 +1179,9 @@
     }
     save();
   }
+  if(!state.settings.workbenchName) state.settings.workbenchName="工作台";   // 工作台名称（可改）
+  if(!Array.isArray(state.reviews)) state.reviews=[];   // 工作复盘合集（新结构）
+  state.aiReviews=[];   // 旧「AI 复盘」数据按要求丢弃，新的工作复盘初始为空白
   if(!state.settings) state.settings={wxWebhook:"",wxChannel:"wx"};
   if(!state.settings.sync) state.settings.sync={enabled:false,token:"",gistId:"",updatedAt:0};
   delete state.settlements; delete state.settleTemplates; delete state.settleFiles;
@@ -1356,28 +1383,29 @@
     const wd = ["周日","周一","周二","周三","周四","周五","周六"][now.getDay()];
     const greet = now.getHours()<12?"早上好":(now.getHours()<18?"下午好":"晚上好");
     const todos = state.tasks.filter(x=> taskVisibleToday(x, t)).sort(todayTaskSort);
-    const t7 = dstr(addDays(6));   // 近一周：今天 ~ 今天+6，共 7 天（含今天）
-    /* 只列「待开」会议：今天已过时间的会议不在总览出现（仍可在「会议情况」板块和日历查看） */
+    const t7 = dstr(addDays(6));   // 近 7 天：今天 ~ 今天+6
     const upcoming = state.meetings.filter(x=> x.date>=t && x.date<=t7 && !meetingPast(x))
       .sort((a,b)=> ((a.date||"")+(a.time||"")).localeCompare((b.date||"")+(b.time||""))).slice(0,6);
+    const noteCount = (state.memos||[]).filter(x=> memoGroup(x)!=="erp").length;   // 工作随记：只数随记子栏，不含 ERP / 工作复盘 / 灵感
     let html = `<div class="view-head"><span class="sub">${viewMeta.overview.s}</span></div>`;
-    /* 未开启云同步时给一条明确引导：手机/新设备打开时数据是空的，必须靠云端同步拉回 */
     if(!isSyncOn()){
       html += `<div class="sync-guide no-print" data-go="settings">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-9 9 9 9 0 0 1-6.36-2.64L3 21"/><path d="M3 12a9 9 0 0 1 9-9 9 9 0 0 1 6.36 2.64L21 3"/><path d="M21 3v6h-6M3 21v-6h6"/></svg>
-        <div class="sg-body">
-          <div class="sg-t">本设备还没有数据？</div>
-          <div class="sg-s">数据存在各自浏览器里，不会跨设备。开启「云端同步」并填写与电脑相同的 Token 和 Gist ID，即可读写同一份数据。</div>
-        </div>
+        <div class="sg-body"><div class="sg-t">本设备还没有数据？</div><div class="sg-s">数据存在各自浏览器里，不会跨设备。开启同步即可读写同一份数据。</div></div>
         <span class="sg-btn">去设置 ›</span>
       </div>`;
     }
     html += `<div class="ov-welcome">
       <div class="ov-date">${t} ${wd}</div>
-      <div class="ov-title">${greet}，今日有 ${todos.length} 项待办 · ${upcoming.filter(x=>x.date===t && !meetingPast(x)).length} 场待开会议</div>
+      <div class="ov-title">${greet}，今日有 ${todos.length} 项待办 · ${upcoming.length} 场待开会议</div>
     </div>`;
-    html += `<div class="ov-grid">`;
-    /* 今日待办 */
+    /* 三张可点击汇总卡 */
+    html += `<div class="ov-stats">
+      <div class="ov-stat" data-go="tasks"><div class="ov-stat-l">今日待办</div><div class="ov-stat-n">${todos.length}</div><div class="ov-stat-go">查看全部工作 ›</div></div>
+      <div class="ov-stat" data-go="meetings"><div class="ov-stat-l">待开会议</div><div class="ov-stat-n">${upcoming.length}</div><div class="ov-stat-go">查看会议 ›</div></div>
+      <div class="ov-stat" data-go="memos" data-sub="note"><div class="ov-stat-l">工作随记</div><div class="ov-stat-n">${noteCount}</div><div class="ov-stat-go">查看随记 ›</div></div>
+    </div>`;
+    /* 今日待办（正文卡，保留勾选） */
     html += `<div class="ov-card">
       <div class="ov-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>今日待办</div>`;
     if(!todos.length){
@@ -1391,32 +1419,28 @@
     }
     html += `<button class="ov-more" data-go="tasks">查看全部工作 →</button>`;
     html += `</div>`;
-    /* 近一周会议 */
+    /* 今日会议（近 7 天待开） */
     html += `<div class="ov-card">
-      <div class="ov-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>近一周会议</div>`;
+      <div class="ov-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>今日会议 <span style="font-size:12px;color:var(--muted);font-weight:400">近 7 天待开 · ${upcoming.length} 场</span></div>`;
     if(!upcoming.length){
-      html += `<div class="ov-empty">近一周暂无会议安排</div>`;
+      html += `<div class="ov-empty">近 7 天暂无待开会议</div>`;
     }else{
       html += `<div class="ov-meet">`+upcoming.map(x=>{
         const isToday = x.date===t;
         return `<div class="ov-meet-item ${isToday?'ov-today':''}"><div class="ov-dot"></div><div style="flex:1"><div style="font-weight:600">${esc(x.title)}</div><div class="ov-time">${isToday?'今天':esc(x.date)} ${esc(x.time||'')}${x.location?(' · '+esc(x.location)):''}</div></div></div>`;
       }).join("")+`</div>`;
     }
-    html += `<button class="ov-more" data-go="calendar">查看日历 →</button>`;
-    html += `</div>`;
+    html += `<button class="ov-more" data-go="meetings">查看全部会议 →</button>`;
     html += `</div>`;
     document.getElementById("view-overview").innerHTML = html;
-    document.querySelectorAll("#view-overview [data-go]").forEach(b=>b.onclick=()=>setView(b.getAttribute("data-go")));
+    document.querySelectorAll("#view-overview [data-go]").forEach(b=>b.onclick=()=>{
+      const go=b.getAttribute("data-go"), sub=b.getAttribute("data-sub");
+      if(go==="memos" && sub) flt.memos.g=sub;   // 汇总卡跳随记时默认落在「随记」子栏
+      setView(go);
+    });
     bindItemEvents(document.getElementById("view-overview"));
-    /* 引导条：跳到设置并自动展开「云端同步」，省去再找一次的麻烦 */
     const sg=document.querySelector("#view-overview .sync-guide[data-go='settings']");
-    if(sg) sg.onclick=()=>{
-      setView("settings");
-      setTimeout(()=>{
-        const acc=document.querySelector("#view-settings .acc[data-acc='sync']");
-        if(acc){ acc.classList.add("open"); acc.scrollIntoView({behavior:"smooth",block:"center"}); }
-      },60);
-    };
+    if(sg) sg.onclick=()=>{ setView("settings"); };
   }
 
   /* ---------- 例行工作 ---------- */
@@ -1893,8 +1917,6 @@
     safe(renderMeetings,"meetings");
     safe(renderProjects,"projects");
     safe(renderMemos,"memos");
-    safe(renderIdeas,"ideas");
-    safe(renderSummary,"summary");
     safe(renderSettings,"settings");
     /* 各板块顶部「今日待办」手机端横幅（.db-mobile，仅 ≤767 显示）的勾选框统一在此绑定 */
     document.querySelectorAll(".views .view").forEach(v=> bindDailyBanner(v));
@@ -1910,7 +1932,7 @@
     const act=document.querySelector(".view.active");
     const v=act?String(act.id||"").replace(/^view-/,""):"overview";
     const map={overview:renderOverview, calendar:renderCalendar, routines:renderRoutines, tasks:renderTasks,
-               meetings:renderMeetings, projects:renderProjects, memos:renderMemos, ideas:renderIdeas, summary:renderSummary};
+               meetings:renderMeetings, projects:renderProjects, memos:renderMemos};
     const fn=map[v];
     if(fn) fn();
   }
@@ -1929,14 +1951,14 @@
     tasks:{t:"工作", s:"临时一次性工作 · 完成归档"},
     meetings:{t:"会议情况", s:"日期 / 时间"},
     projects:{t:"项目管理", s:"长周期任务 · 可登记最新进度"},
-    memos:{t:"备忘录", s:"随手记 · 点 ↑ ↓ 可调整顺序；ERP 分区存账号密码"},
+    memos:{t:"随记与复盘", s:"随记 · 工作复盘 · ERP · 工作灵感"},
     ideas:{t:"灵感库", s:"捕捉每一个好点子"},
     summary:{t:"AI 复盘", s:"日 / 周 / 月复盘 · 导出 PDF"},
-    settings:{t:"设置", s:"微信提醒 · 数据备份"}
+    settings:{t:"设置", s:"工作台名称 · 会议提醒 · 数据备份"}
   };
 
   /* 手机底部常驻的 6 个板块（总览/工作/日历/项目/备忘/灵感）；其余（例行工作/会议/复盘/设置）走「更多」抽屉 */
-  const MAIN_TABS = ["overview","tasks","calendar","projects","memos","ideas"];
+  const MAIN_TABS = ["overview","tasks","projects","memos"];
   function syncNavActive(v){
     document.querySelectorAll(".nav-item,.mobile-tab button,.more-sheet .ms-item").forEach(b=>{
       const bv = b.getAttribute("data-view");
@@ -1958,7 +1980,7 @@
 
   /* ---------- 移动端「更多」抽屉 ---------- */
   const MS_LABELS = {overview:"总览",calendar:"日历",tasks:"工作",routines:"例行工作",meetings:"会议",
-                     projects:"项目",memos:"备忘录",ideas:"灵感库",summary:"复盘",settings:"设置"};
+                     projects:"项目",memos:"随记与复盘",ideas:"工作灵感",summary:"工作复盘",settings:"设置"};
   function openMore(){
     const m=document.getElementById("moreMask"), s=document.getElementById("moreSheet");
     if(m) m.classList.add("open");
@@ -1996,7 +2018,7 @@
   /* 首页为「工作总览」；「日历」板块含代办甘特图 + 会议日历（见 renderCalendar） */
 
   /* ---------- 通用筛选 / 搜索工具条 ---------- */
-  let flt = { tasks:{f:"todo",q:""}, projects:{f:"todo",q:""}, memos:{f:"todo",q:"",g:"note"} };
+  let flt = { tasks:{f:"todo",q:""}, projects:{f:"todo",q:""}, memos:{f:"todo",q:"",g:"note",tab:"note"} };
   function filterBarHtml(scope){
     const f=flt[scope].f;
     /* 备忘录专属：顶部「备忘 / ERP」分区切换。ERP 是资料不是待办，故隐藏「全部/未完成/已完成」状态栏 */
@@ -2007,12 +2029,7 @@
       </div>`;
     if(scope==="memos"){
       const g=flt.memos.g;
-      const full = (g==="erp") ? "" : "flex:0 0 100%";   // ERP 区没有状态栏，让搜索框与分区同行
-      groupRow=`<div class="seg" style="${full}">
-        <button class="fb ${g==='note'?'active':''}" data-g="note">备忘</button>
-        <button class="fb ${g==='erp'?'active':''}" data-g="erp">ERP</button>
-      </div>`;
-      if(g==="erp") statusRow="";
+      if(g==="erp") statusRow="";   // ERP 区没有完成状态，隐藏状态栏；分区切换已在「随记与复盘」顶部 tab
     }
     return `<div class="toolbar no-print" style="display:flex;gap:10px;align-items:center;margin:0 0 12px;flex-wrap:wrap">
       ${groupRow}
@@ -2195,23 +2212,21 @@
       </div></div>`;
     }
     const wxOn = !!state.settings.wxWebhook;
-    const remStatus = wxOn ? '<span class="tag p2">会前一天/1小时/10分钟提醒</span>' : '<span class="tag p1">未配置群机器人，不提醒</span>';
-    const remindLine = (x.date&&x.time) ? ('时间：'+esc(x.date)+' '+esc(x.time)+'　'+remStatus) : ('时间：未设置　'+remStatus);
-    const locLine = x.location ? ('地点：'+esc(x.location)) : '';
-    const pastTag = isPast ? '<span class="tag done-tag">已结束</span>' : '';
-    return `<div class="card${isPast?' done':''}"><div class="item-row">
-      <div class="item-main">
-        <div class="item-title">${esc(x.title)} ${pastTag}</div>
-        <div class="item-sub">${remindLine}</div>
-        ${locLine?`<div class="item-sub">${locLine}</div>`:''}
-        ${x.note?`<div class="item-sub">备注：${esc(x.note)}</div>`:''}
+    const dp=String(x.date||'').split('-'); const dd=dp[2]||'--', mm=dp[1]?(+dp[1])+'月':'';
+    const pastTag = isPast ? '<span class="mb-tag">已结束</span>' : '';
+    return `<div class="mtg-bento${isPast?' done':''}">
+      <div class="mb-date${isPast?' done':''}"><div class="mb-d">${esc(dd)}</div><div class="mb-m">${esc(mm)}</div></div>
+      <div class="mb-body">
+        <div class="mb-title">${esc(x.title)} ${pastTag}</div>
+        <div class="mb-line"><span class="mb-tag">${esc(x.time||'时间待定')}</span>${x.location?`<span class="mb-tag">${esc(x.location)}</span>`:''}</div>
+        ${x.note?`<div class="mb-line">${esc(x.note)}</div>`:''}
+        <div class="mb-acts">
+          ${wxOn&&!isPast?`<button class="icon-btn" data-mpush="${x.id}" title="立即试推提醒"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>`:''}
+          <button class="icon-btn" data-edit="${x.id}" title="编辑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4z"/></svg></button>
+          <button class="icon-btn danger" data-del="meetings:${x.id}" title="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>
+        </div>
       </div>
-      <div class="item-actions">
-        ${wxOn&&!isPast?`<button class="icon-btn" data-mpush="${x.id}" title="立即试推提醒"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>`:''}
-        <button class="icon-btn" data-edit="${x.id}" title="编辑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4z"/></svg></button>
-        <button class="icon-btn danger" data-del="meetings:${x.id}" title="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>
-      </div>
-    </div></div>`;
+    </div>`;
   }
 
   /* ---------- 会议情况 ---------- */
@@ -2236,11 +2251,11 @@
       const past = state.meetings.filter(x=> meetingPast(x)).sort((a,b)=> ((b.date||"")+(b.time||"")).localeCompare((a.date||"")+(b.time||"")));
       html += `<div class="mtg-group"><div class="sub-head">待开 <small>${pending.length} 场</small></div>`;
       if(!pending.length) html += `<div class="card empty">暂无待开会议</div>`;
-      else pending.forEach(x=>{ html += meetingCard(x, false); });
+      html += `<div class="mtg-grid">`; pending.forEach(x=>{ html += meetingCard(x, false); }); html += `</div>`;
       html += `</div>`;
       html += `<details class="mtg-group done-grp"><summary class="sub-head">已完成 <small>${past.length} 场 · 点击展开</small></summary>`;
       if(!past.length) html += `<div class="card empty">暂无已结束的会议</div>`;
-      else past.forEach(x=>{ html += meetingCard(x, true); });
+      html += `<div class="mtg-grid">`; past.forEach(x=>{ html += meetingCard(x, true); }); html += `</div>`;
       html += `</details>`;
     }
     document.getElementById("view-meetings").innerHTML = mobileBannerHtml() + html;
@@ -2254,9 +2269,35 @@
     bindItemEvents(document.getElementById("view-meetings"));
   }
 
-  /* ---------- 备忘录 ----------
-     分为两个互不干扰的分区：note（普通备忘：有完成状态、可手动排序）
-     与 erp（账号密码：无完成状态、不排序、不进月报统计）。 */
+  /* ---------- 随记与复盘（四子栏统一入口） ----------
+     随记 / 工作复盘 / ERP / 工作灵感。原备忘/灵感/复盘三个板块合并至此，
+     各子渲染器保留原有逻辑，仅写入 view-memos 内对应子容器。 */
+  function renderMemos(){
+    const root=document.getElementById("view-memos"); if(!root) return;
+    const tab=flt.memos.tab||"note";
+    const tabs=[
+      {k:"note",t:"随记"},
+      {k:"review",t:"工作复盘"},
+      {k:"erp",t:"ERP"},
+      {k:"idea",t:"工作灵感"}
+    ];
+    let html=`<div class="view-head"><span class="sub">${viewMeta.memos.s}</span></div>`;
+    html+='<div class="sr-tabs">'+tabs.map(x=>`<button class="sr-tab${tab===x.k?' active':''}" data-srtab="${x.k}">${x.t}</button>`).join("")+'</div>';
+    html+='<div id="sr-note-box" style="display:'+((tab==="note"||tab==="erp")?"block":"none")+'"></div>';
+    html+='<div id="sr-review-box" style="display:'+(tab==="review"?"block":"none")+'"></div>';
+    html+='<div id="sr-idea-box" style="display:'+(tab==="idea"?"block":"none")+'"></div>';
+    root.innerHTML=html;
+    root.querySelectorAll("[data-srtab]").forEach(b=>b.onclick=()=>{
+      flt.memos.tab=b.getAttribute("data-srtab");
+      if(flt.memos.tab==="erp") flt.memos.g="erp";
+      else if(flt.memos.tab==="note") flt.memos.g="note";
+      renderMemos();
+    });
+    if(tab==="note"||tab==="erp"){ flt.memos.g=tab; renderNoteCore(); }
+    else if(tab==="review") renderReviewCore();
+    else if(tab==="idea") renderIdeaCore();
+  }
+  /* ---------- 备忘录核心（随记 + ERP） ---------- */
   function memoGroup(x){ return (x && x.group==="erp") ? "erp" : "note"; }
   /* 复制到剪贴板：https / localhost 用异步 API，其余环境回退到 execCommand */
   function copyText(t){
@@ -2324,7 +2365,7 @@
     full.forEach((x,k)=>{ x.order=k; });
     save(); renderMemoList();
   }
-  function renderMemos(){
+  function renderNoteCore(){
     const g=flt.memos.g;
     let html = `<div class="view-head"><span class="sub">${viewMeta.memos.s}</span></div>`;
     html += filterBarHtml("memos");
@@ -2348,7 +2389,7 @@
       </div>`;
     }
     html += `<div id="memo-list"></div>`;
-    document.getElementById("view-memos").innerHTML = html;
+    document.getElementById("sr-note-box").innerHTML = html;
     const addBtn=document.getElementById("mm-add");
     if(addBtn) addBtn.onclick=()=>{
       const title=document.getElementById("mm-title").value.trim();
@@ -2455,7 +2496,7 @@
 
 
   /* ---------- 灵感库 ---------- */
-  function renderIdeas(){
+  function renderIdeaCore(){
     let html = `<div class="view-head"><span class="sub">${viewMeta.ideas.s}</span></div>`;
     html += `<div class="card">
       <div class="form-grid">
@@ -2486,7 +2527,7 @@
         </div>
       </div></div>`;
     });
-    document.getElementById("view-ideas").innerHTML = html;
+    document.getElementById("sr-idea-box").innerHTML = html;
     const addBtn=document.getElementById("i-add");
     if(addBtn) addBtn.onclick=()=>{
       const content=document.getElementById("i-content").value.trim();
@@ -2494,7 +2535,7 @@
       state.ideas.push({id:uid(), content, tag:document.getElementById("i-tag").value.trim(), created:todayStr()});
       save(); renderAll(); toast("已收藏");
     };
-    bindItemEvents(document.getElementById("view-ideas"));
+    bindItemEvents(document.getElementById("sr-idea-box"));
   }
 
   /* ================= /* ---------- 项目管理（长周期任务 · 可登记进度） ---------- */
@@ -2868,255 +2909,209 @@
       if(btn){ btn.disabled=false; btn.innerHTML="✨ AI 生成复盘"; }
       return;
     }
-    renderSummary();
+    renderReviewCore();
   }
-  function renderSummary(){
-    const period = repPeriod;
-    const labels={day:"每日工作复盘", week:"本周工作周报", month:"本月工作月报", year:"年度工作总结"};
-    const f = periodFacts(period);
-    const rng = f.rng, doneTasks = f.doneTasks, overdueTasks = f.overdueTasks, periodMeetings = f.meetings;
-    const progUpdates = f.progUpdates, newMemos = f.memos, newIdeas = f.ideas, flashList = f.flash;
-    const kpis = [
-      {n:doneTasks.length, l:"完成工作"},
-      {n:overdueTasks.length, l:"逾期待办"},
-      {n:periodMeetings.length, l:"召开会议"},
-      {n:progUpdates.length, l:"项目进度更新"},
-      {n:newMemos.length, l:"新增备忘"},
-      {n:newIdeas.length, l:"新增灵感"},
-      {n:flashList.length, l:"突发事项"}
-    ];
-    const kpiHtml = kpis.map(k=>`<div class="kpi"><div class="n">${k.n}</div><div class="l">${k.l}</div></div>`).join("");
-    const listHtml=(arr, fn)=> !arr.length ? '<div class="cal-empty">本期无</div>' : '<ul class="rep-list">'+arr.map(fn).join("")+'</ul>';
-    const doneList = listHtml(doneTasks, x=>`<li>${esc(x.title)}${x.due?('（原定 '+esc(x.due)+'）'):''}</li>`);
-    const overdueList = listHtml(overdueTasks, x=>`<li>${esc(x.title)}（到期 ${esc(x.due)}）</li>`);
-    const meetList = listHtml(periodMeetings, x=>`<li>${esc((x.date||'')+' '+(x.time||''))} ｜ ${esc(x.title)}${x.location?(' ｜ '+esc(x.location)):''}</li>`);
-    const progList = listHtml(progUpdates, x=>`<li><b>${esc(x.proj)}</b> · ${esc(x.t)}：${esc(x.text)}</li>`);
-    const narr = autoNarrative({period, done:doneTasks.length, overdue:overdueTasks.length, meets:periodMeetings.length, prog:progUpdates.length});
-    const aiRec = aiReviewGet(period, f.rng);
-    let html = `<div class="view-head"><span class="sub">${viewMeta.summary.s}</span></div>`;
-    html += `<div class="seg no-print">
-      <button data-rep="day" class="${period==='day'?'active':''}">每日复盘</button>
-      <button data-rep="week" class="${period==='week'?'active':''}">每周周报</button>
-      <button data-rep="month" class="${period==='month'?'active':''}">每月月报</button>
-      <button data-rep="year" class="${period==='year'?'active':''}">年度总结</button>
-      ${AI_ENABLED?'<button class="btn" id="rep-ai" style="margin-left:auto">✨ AI 生成复盘</button>':''}
-      <button class="btn btn-primary" id="rep-pdf"${AI_ENABLED?'':' style="margin-left:auto"'}>导出 PDF</button>
+  /* ---------- 工作复盘合集（手写纯文本：问题阐述 + 解决方案 + 附件） ---------- */
+  let reviewOpen = null;   // 当前展开的复盘合集 id
+  function reviewFilesHtml(files){
+    const arr=Array.isArray(files)?files:[];
+    if(!arr.length) return '<div class="rv-empty">暂无附件</div>';
+    return '<div class="rv-files">'+arr.map((f,i)=>`<div class="rv-file">
+      <span class="rv-file-name">${esc(f.name||("附件"+(i+1)))}</span>
+      <span class="rv-file-size">${f.size?Math.round(f.size/1024)+" KB":""}</span>
+      <a class="rv-file-dl" href="${esc(f.data||"")}" download="${esc(f.name||("附件"+(i+1)))}" title="下载">下载</a>
+      <button class="rv-file-del" data-rvfdel="${i}" title="删除附件">×</button>
+    </div>`).join("")+'</div>';
+  }
+  function renderReviewCore(){
+    const box=document.getElementById("sr-review-box"); if(!box) return;
+    const list=[...(state.reviews||[])].sort((a,b)=>(b.updated||b.created||"").localeCompare(a.updated||a.created||""));
+    let h=`<div class="card">
+      <div class="field" style="margin-bottom:10px"><label>合集标题</label><input id="rv-title" placeholder="如：9月寄售库存对账问题复盘"></div>
+      <div class="form-grid">
+        <div class="field"><label>问题阐述</label><textarea id="rv-issue" placeholder="发生了什么问题、背景与影响…" style="min-height:90px"></textarea></div>
+        <div class="field"><label>解决方案</label><textarea id="rv-solution" placeholder="采取的解决办法、结论与后续动作…" style="min-height:90px"></textarea></div>
+      </div>
+      <div class="field" style="margin-top:10px"><label>附件（单文件 ≤ 2MB，存云端）</label><input type="file" id="rv-files" multiple style="font-size:13px"></div>
+      <button class="btn btn-primary" id="rv-add" style="margin-top:10px">+ 新建复盘合集</button>
     </div>`;
-    html += `<div id="rep-body">
-      <div class="rep-meta">${labels[period]} · 统计区间：${rng.label} · 生成于 ${todayStr()}</div>
-      <div class="rep-kpi">${kpiHtml}</div>
-      <div class="rep-sec"><h3><span class="dot"></span>完成事项（${doneTasks.length}）</h3>${doneList}</div>
-      <div class="rep-sec"><h3><span class="dot"></span>逾期 / 待跟进（${overdueTasks.length}）</h3>${overdueList}</div>
-      <div class="rep-sec"><h3><span class="dot"></span>会议（${periodMeetings.length}）</h3>${meetList}</div>
-      <div class="rep-sec"><h3><span class="dot"></span>项目进展（${progUpdates.length}）</h3>${progList}</div>
-      <div class="rep-sec"><h3><span class="dot"></span>突发事项（${flashList.length}）</h3>${listHtml(flashList, x=>`<li>${esc(x.title)}${x.tags?(' · '+esc(x.tags)):''}${x.regTime?(' ｜ 登记 '+esc(x.regTime)):''}</li>`)}</div>
-      ${AI_ENABLED?(`<div class="rep-sec ai-sec"><h3><span class="dot"></span>AI 智能复盘${aiRec?('<span class="ai-meta">'+esc(aiRec.model||"")+' · '+esc(aiRec.at||"")+'</span>'):''}</h3>
-        <div class="ai-out ${aiRec?'':'ai-empty'}">${aiRec?mdLite(aiRec.text):(aiReady()? '点上方「✨ AI 生成复盘」，让模型基于上面的完成事项、会议、项目进展生成一份有观点的复盘。' : '尚未配置模型：去「设置 → AI 复盘」填一次 API Key（只存在本机浏览器，不随云同步）。')}</div>
-        ${aiRec?`<div class="ai-acts no-print"><button class="btn btn-ghost" id="ai-regen">重新生成</button><button class="btn btn-ghost" id="ai-del">清除</button></div>`:''}
-      </div>`):''}
-      <div class="rep-sec"><h3><span class="dot"></span>一句话复盘（离线模板）</h3><div class="rep-narr">${esc(narr)}</div></div>
-    </div>`;
-    document.getElementById("view-summary").innerHTML = html;
-    document.querySelectorAll("#view-summary .seg button[data-rep]").forEach(b=>b.onclick=()=>{ repPeriod=b.getAttribute("data-rep"); renderSummary(); });
-    const pdf=document.getElementById("rep-pdf"); if(pdf) pdf.onclick=()=>{ window.print(); };
-    const ab=document.getElementById("rep-ai"); if(ab) ab.onclick=()=>generateAiReview(period);
-    const arg=document.getElementById("ai-regen"); if(arg) arg.onclick=()=>generateAiReview(period);
-    const adl=document.getElementById("ai-del"); if(adl) adl.onclick=()=>{
-      const r=aiReviewGet(period, f.rng); if(!r) return;
-      state.aiReviews=(state.aiReviews||[]).filter(x=>x.key!==r.key); save(); renderSummary(); toast("已清除本期 AI 复盘");
-    };
+    if(!list.length){
+      h+='<div class="card empty">还没有工作复盘合集，上面写一个吧</div>';
+    }else{
+      list.forEach(r=>{
+        const open=reviewOpen===r.id;
+        h+=`<div class="card rv-card">
+          <div class="item-row">
+            <div class="item-main">
+              <div class="item-title">${esc(r.title)}</div>
+              <div class="item-sub" style="font-size:12px">更新于 ${esc(r.updated||r.created||"")} · ${(r.files||[]).length} 个附件</div>
+            </div>
+            <div class="item-actions">
+              <button class="icon-btn" data-rvtoggle="${esc(r.id)}" title="${open?'收起':'展开'}">${open?'−':'＋'}</button>
+              <button class="icon-btn danger" data-del="reviews:${esc(r.id)}" title="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>
+            </div>
+          </div>`;
+        if(open){
+          if(editing[r.id]){
+            h+=`<div class="edit-box" style="margin-top:10px">
+              <input id="e-rvtitle" value="${esc(r.title)}" placeholder="合集标题">
+              <textarea id="e-rvissue" placeholder="问题阐述" style="min-height:80px">${esc(r.issue||"")}</textarea>
+              <textarea id="e-rvsolution" placeholder="解决方案" style="min-height:80px">${esc(r.solution||"")}</textarea>
+              ${reviewFilesHtml(r.files)}
+              <div class="edit-actions"><button class="btn" data-cancel="${esc(r.id)}">取消</button><button class="btn btn-primary" data-save="reviews:${esc(r.id)}">保存</button></div>
+            </div>`;
+          }else{
+            h+=`<div class="rv-detail" style="margin-top:10px">
+              <div class="rv-sec"><div class="rv-sec-t">问题阐述</div><div class="rv-sec-b">${esc(r.issue||"（未填写）")}</div></div>
+              <div class="rv-sec"><div class="rv-sec-t">解决方案</div><div class="rv-sec-b">${esc(r.solution||"（未填写）")}</div></div>
+              <div class="rv-sec"><div class="rv-sec-t">附件</div>${reviewFilesHtml(r.files)}</div>
+              <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" data-edit="${esc(r.id)}">编辑</button><button class="btn btn-ghost" data-rvaddfile="${esc(r.id)}">添加附件</button></div>
+            </div>`;
+          }
+        }
+        h+='</div>';
+      });
+    }
+    box.innerHTML=h;
+    const addBtn=document.getElementById("rv-add");
+    if(addBtn) addBtn.onclick=()=>addReview();
+    bindItemEvents(box);
+    box.querySelectorAll("[data-rvtoggle]").forEach(b=>b.onclick=()=>{ const id=b.getAttribute("data-rvtoggle"); reviewOpen=reviewOpen===id?null:id; renderReviewCore(); });
+    box.querySelectorAll("[data-rvaddfile]").forEach(b=>b.onclick=()=>{ const id=b.getAttribute("data-rvaddfile"); const inp=document.createElement("input"); inp.type="file"; inp.multiple=true; inp.onchange=()=>attachReviewFiles(id,inp.files); inp.click(); });
+    box.querySelectorAll("[data-rvfdel]").forEach(b=>b.onclick=()=>{
+      const r=(state.reviews||[]).find(x=>x.id===reviewOpen); if(!r) return;
+      const i=+b.getAttribute("data-rvfdel"); if(!confirm("删除该附件？")) return;
+      r.files.splice(i,1); r.updated=todayStr(); save(); renderReviewCore(); toast("附件已删除");
+    });
+    // 编辑态保存/取消由 bindItemEvents 处理，但需补 reviews 分支
+    box.querySelectorAll("[data-save^='reviews:']").forEach(b=>b.onclick=()=>saveReviewEdit(b.getAttribute("data-save").split(":")[1]));
+  }
+  function addReview(){
+    const title=document.getElementById("rv-title").value.trim();
+    if(!title){ toast("请填写合集标题"); return; }
+    const issue=document.getElementById("rv-issue").value.trim();
+    const solution=document.getElementById("rv-solution").value.trim();
+    const fi=document.getElementById("rv-files");
+    const now=todayStr();
+    const r={id:uid(), title, issue, solution, files:[], created:now, updated:now};
+    const done=()=>{ (state.reviews=state.reviews||[]).push(r); reviewOpen=r.id; save(); renderReviewCore(); toast("复盘合集已保存"); };
+    if(fi && fi.files && fi.files.length){ readReviewFiles(fi.files, arr=>{ r.files=arr; done(); }); }
+    else done();
+  }
+  function saveReviewEdit(id){
+    const r=(state.reviews||[]).find(x=>x.id===id); if(!r) return;
+    const t=document.getElementById("e-rvtitle"), iss=document.getElementById("e-rvissue"), sol=document.getElementById("e-rvsolution");
+    if(t) r.title=t.value.trim()||r.title;
+    if(iss) r.issue=iss.value;
+    if(sol) r.solution=sol.value;
+    r.updated=todayStr(); delete editing[id]; save(); renderReviewCore(); toast("已保存");
+  }
+  /* 附件：读成 base64 存 state（A 方案）。单文件 ≤2MB，超限跳过；图片压到 800px 宽 */
+  function readReviewFiles(fileList, cb){
+    const files=Array.from(fileList||[]); const out=[]; let pending=files.length;
+    if(!pending){ cb(out); return; }
+    files.forEach(f=>{
+      if(f.size>2*1024*1024){ toast("附件「"+f.name+"」超过 2MB，已跳过"); if(--pending===0) cb(out); return; }
+      const isImg=/^image\//.test(f.type);
+      const rd=new FileReader();
+      rd.onload=()=>{
+        const finish=data=>{ out.push({name:f.name, size:f.size, type:f.type, data, at:todayStr()}); if(--pending===0) cb(out); };
+        if(isImg){
+          const img=new Image();
+          img.onload=()=>{
+            try{
+              const max=800, scale=Math.min(1,max/(img.width||max));
+              const c=document.createElement("canvas"); c.width=Math.round(img.width*scale); c.height=Math.round(img.height*scale);
+              c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+              finish(c.toDataURL(f.type||"image/jpeg",0.75));
+            }catch(e){ finish(rd.result); }
+          };
+          img.onerror=()=>finish(rd.result);
+          img.src=rd.result;
+        }else finish(rd.result);
+      };
+      rd.onerror=()=>{ if(--pending===0) cb(out); };
+      rd.readAsDataURL(f);
+    });
+  }
+  function attachReviewFiles(id, fileList){
+    const r=(state.reviews||[]).find(x=>x.id===id); if(!r) return;
+    readReviewFiles(fileList, arr=>{ r.files=(r.files||[]).concat(arr); r.updated=todayStr(); save(); renderReviewCore(); toast("附件已添加"); });
   }
 
-  /* ---------- 设置 ---------- */
+  /* 兼容别名：旧测试/潜在外部引用仍可用旧函数名 */
+  const renderSummary=renderReviewCore, renderIdeas=renderIdeaCore;
+
+  /* ---------- 设置（工作台名称 / 会议提醒 / 数据备份） ---------- */
   function renderSettings(){
+    const name=(state.settings.workbenchName||"工作台");
+    const wx=state.settings.wxWebhook||"";
+    const ch=state.settings.wxChannel||"serverchan";
+    /* SendKey / Webhook 掩码：与 ERP 密码一致，默认显示 *******，点「显示」才露出明文 */
+    const masked = wx ? "*******" : "";
     let html = `<div class="view-head"><span class="sub">${viewMeta.settings.s}</span></div>`;
     html += `<div class="card">
-      <div class="acc" data-acc="remind">
-        <div class="acc-head" data-acc-toggle><span class="acc-t">会议 / 待办提醒</span><span class="acc-sub">群机器人 / 微信</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
-        <div class="acc-body"><div class="acc-body-inner">
-          <div class="setting-row" style="margin-bottom:0">
-            <span class="hint" id="wx-hint">把群机器人 Webhook 贴进来：① 会议将在开始前 1 天、1 小时、10 分钟自动推送提醒；② 工作可一键推送。支持<b>企业微信 / 飞书 / 钉钉</b>三种群机器人，按地址自动识别报文格式。注意：本工作台为本地页面，提醒仅在页面保持打开时生效。</span>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-              <select id="set-wx-ch" style="width:auto;min-width:140px">
-                <option value="wx"${state.settings.wxChannel!=="feishu"&&state.settings.wxChannel!=="dingtalk"&&state.settings.wxChannel!=="serverchan"?" selected":""}>企业微信群</option>
-                <option value="feishu"${state.settings.wxChannel==="feishu"?" selected":""}>飞书群</option>
-                <option value="dingtalk"${state.settings.wxChannel==="dingtalk"?" selected":""}>钉钉群</option>
-                <option value="serverchan"${state.settings.wxChannel==="serverchan"?" selected":""}>微信(Server酱)</option>
-              </select>
-              <input id="set-wx" class="code" style="flex:1;min-width:220px" placeholder="粘贴群机器人 Webhook 地址" value="${esc(state.settings.wxWebhook||'')}">
-            </div>
-            <div style="display:flex;gap:8px;align-self:flex-start;flex-wrap:wrap">
-              <button class="btn btn-primary" id="set-wx-save">保存</button>
-              <button class="btn" id="set-notif-diag">提醒诊断</button>
-            </div>
-          </div>
-        </div></div>
+      <div class="field" style="margin-bottom:0"><label>工作台名称</label>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input id="set-wbname" value="${esc(name)}" placeholder="给工作台起个名字" style="flex:1">
+          <button class="btn btn-primary" id="set-wbname-save">保存</button>
+        </div>
+        <div class="hint" style="margin-top:6px">改名后显示在左侧导航顶部。</div>
       </div>
-      <div class="acc" data-acc="sync">
-        <div class="acc-head" data-acc-toggle><span class="acc-t">云端同步</span><span class="acc-sub">GitHub Gist 跨设备</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
-        <div class="acc-body"><div class="acc-body-inner">
-          <div class="setting-row" style="margin-bottom:0">
-            <span class="hint">开启后，你的数据会存入你自己的 GitHub 私人 Gist，多台设备用同一个 Token + Gist ID 即自动同步；同事拿到本文件默认仍是本地独立版。注意：Gist 只支持 <b>Classic 个人访问令牌</b>，需勾选 <b>gist</b> 权限，不支持 Fine-grained 令牌。</span>
-            <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer"><input type="checkbox" id="set-sync-on" style="width:auto"> 开启云端同步</label>
-            <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer"><input type="checkbox" id="set-sync-auto" style="width:auto"> 自动同步（任何新增/修改后自动上传，并每 60 秒自动拉取其他设备的改动）</label>
-            <input id="set-sync-token" class="code" placeholder="GitHub Classic Token（需 gist 权限，非 Fine-grained）" value="${esc(state.settings.sync.token||'')}" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false">
-            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-              <input id="set-sync-gist" class="code" style="flex:1;min-width:200px" placeholder="Gist ID（留空可点右侧新建）" value="${esc(state.settings.sync.gistId||'')}" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false">
-              <button class="btn" id="set-gist-new">新建云端仓库</button>
-              <button class="btn btn-primary" id="set-sync-now">立即同步</button>
-              <button class="btn" id="set-sync-diag" title="对比本机与云端数据，定位同步卡在哪一环">同步自检</button>
-              <button class="btn btn-ghost" id="set-reset-cloud" title="丢弃本机所有业务数据，完全以云端为准重新拉取">以云端为准覆盖本机</button>
-            </div>
-            <span class="hint" id="syncHint">未开启</span>
-            <div id="fileWarn" class="file-warn" style="display:none">⚠️ 当前以 <b>file://</b> 方式打开。<b>Chrome / Edge 用户可直接点「立即同步」尝试</b>，大概率能成功；若提示失败，或你用的是 Safari，请改用 <code>http://localhost:8080/个人工作台.html</code> 访问。</div>
-            <div id="updateBanner" class="update-banner" style="display:none">
-              <div class="ub-t">发现新版本 <b id="ubVer">·</b>（当前 <span id="ubCur">·</span>）。下载后，请用新文件<b>替换你原本的 个人工作台.html（保持同一位置、同一文件名）</b>——这样 Token、Server酱、数据都不会丢。若在新位置直接双击打开，需重新填写 GitHub Token 与 Gist ID，但待办/会议等数据仍可从云端同步回来（Server酱也会随之恢复）。</div>
-              <button class="btn btn-primary" id="btnUpdateNow">下载新版</button>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px">
-              <button class="btn" id="set-publish">发布新版本到云端</button>
-              <button class="btn btn-ghost" id="set-check-update">检查更新</button>
-            </div>
-            <span class="hint" id="verHint">本地版本：<span id="verCur">·</span></span>
-          </div>
-        </div></div>
+    </div>`;
+    html += `<div class="card" style="margin-top:12px">
+      <div class="acc-head" style="padding:0;border:none"><span class="acc-t">会议提醒（Server酱）</span><span class="acc-sub">微信服务通知</span></div>
+      <div class="setting-row" style="margin-bottom:0;margin-top:10px">
+        <span class="hint">会议将在开始前 1 天、1 小时、10 分钟自动推送到你的微信（页面保持打开时生效）。在 <b>sct.ftqq.com</b> 微信扫码登录获取 SendKey（以 SCT 开头）。</span>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <input id="set-wx" class="code" type="password" style="flex:1;min-width:220px" placeholder="粘贴 Server酱 SendKey" value="${esc(masked)}" data-real="${esc(wx)}">
+          <button class="btn" id="set-wx-toggle">显示</button>
+          <button class="btn btn-primary" id="set-wx-save">保存</button>
+          <button class="btn" id="set-notif-diag">提醒诊断</button>
+        </div>
       </div>
-      ${AI_ENABLED?(`<div class="acc" data-acc="ai">
-        <div class="acc-head" data-acc-toggle><span class="acc-t">AI 复盘</span><span class="acc-sub">接入大模型 · ${aiReady()?("已配置 "+esc(aiCfg().model)):"未配置"}</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
-        <div class="acc-body"><div class="acc-body-inner">
-          <div class="setting-row" style="margin-bottom:0">
-            <span class="hint">填一次 API Key，「AI 复盘」就能基于你的<b>完成事项、会议、项目进展、备忘</b>生成真正有观点的复盘（不再是模板套话）。请求由你的浏览器<b>直接发给模型厂商</b>，不经过任何中间服务器。<b>默认不随云同步</b>，换设备需各填一次。</span>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-              <select id="set-ai-prov" style="width:auto;min-width:180px">
-                ${Object.keys(AI_PROVIDERS).map(k=>'<option value="'+k+'"'+(state.settings.ai.provider===k?" selected":"")+'>'+AI_PROVIDERS[k].n+'</option>').join("")}
-              </select>
-              <input id="set-ai-model" class="code" style="flex:1;min-width:160px" placeholder="模型名" value="${esc(state.settings.ai.model||'')}" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false">
-            </div>
-            <input id="set-ai-url" class="code" placeholder="接口地址（OpenAI 兼容 /chat/completions）" value="${esc(state.settings.ai.baseUrl||'')}" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false">
-            <input id="set-ai-key" class="code" type="password" placeholder="API Key" value="${esc(state.settings.ai.key||'')}" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false">
-            <span class="hint" id="ai-prov-tip">${esc((AI_PROVIDERS[state.settings.ai.provider]||AI_PROVIDERS.deepseek).tip)}</span>
-            <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer"><input type="checkbox" id="set-ai-synckey" style="width:auto"${state.settings.ai.syncKey?" checked":""}> 让 API Key 随云端同步（方便手机直接用，但 Key 会明文存进你的私有 Gist）</label>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-              <button class="btn btn-primary" id="set-ai-save">保存</button>
-              <button class="btn" id="set-ai-test">测试连接</button>
-              <span class="hint" id="aiStatus"></span>
-            </div>
-          </div>
-        </div></div>
-      </div>`):''}
-      <div class="acc" data-acc="help">
-        <div class="acc-head" data-acc-toggle><span class="acc-t">配置帮助</span><span class="acc-sub">图文步骤 + Token 诊断</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
-        <div class="acc-body"><div class="acc-body-inner">
-          <div class="setting-row" style="margin-bottom:0">
-            <span class="hint">第一次配置容易踩坑，点开看图文步骤；点「检查 Token」可诊断令牌问题。</span>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-              <button class="btn" id="set-token-check">检查 Token</button>
-              <button class="btn btn-ghost" id="set-help-toggle">展开图文步骤 ▼</button>
-            </div>
-            <span id="tokenStatus"></span>
-            <div class="help-box" id="set-help-box">
-              <div class="help-step"><div class="num">1</div><div class="body"><b>提醒渠道（四选一）</b>：在设置页「会议/待办提醒」处先选平台，再粘贴对应地址 / SendKey：<br>· <b>企业微信群</b>：群 → 右上角「···」→ 群机器人 → 添加 → 复制 <code>https://qyapi.weixin.qq.com/...</code><br>· <b>飞书群</b>：群设置 → 群机器人 → 添加机器人 → 复制 <code>https://open.feishu.cn/open-apis/bot/v2/hook/...</code><br>· <b>钉钉群</b>：群设置 → 智能群助手 → 添加机器人 → 自定义 → 复制 <code>https://oapi.dingtalk.com/robot/send?access_token=...</code>（建议用「自定义关键词」或「IP 白名单」方式创建；若选「加签」方式，浏览器定时推送无法动态生成签名，会报签名错误）。<br>· <b>微信(Server酱)</b>：没有企业微信群、想把提醒推到<b>个人微信</b>时用。打开控制台 <code>https://sct.ftqq.com</code>（注意不是 sctapi 那个接口地址），用<b>微信扫码登录</b> → 进入「SendKey」页复制（格式以 <code>SCT</code> 开头）→ 在设置页选「微信(Server酱)」并粘贴 SendKey → 会议前 1 天/1 小时/10 分钟及待办一键推送会以「服务通知」推到你个人微信。<br>粘贴 / 选好平台后点「保存」即可生效。</div></div>
-              <div class="help-step"><div class="num">2</div><div class="body"><b>GitHub Classic Token</b>：浏览器访问 <code>https://github.com/settings/tokens/new</code> → 左侧确认选中「<b>Tokens (classic)</b>」→ Note 随意填 → 在 scopes 中<b>勾选 <code>gist</code></b> 一项（其余不勾也可）→ Generate token → <b>立刻复制以 <code>ghp_</code> 开头的令牌</b>。注意：以 <code>github_pat_</code> 开头的是 Fine-grained 令牌，Gist API 不支持，会报截图中的错。</div></div>
-              <div class="help-step"><div class="num">3</div><div class="body"><b>新建云端仓库</b>：把 Classic Token 贴到上方「GitHub Classic Token」框 → 点「新建云端仓库」→ 成功后自动填入 Gist ID 并开启同步。多设备同步时，各设备填同一 Token + 同一 Gist ID 即可。</div></div>
-              <div class="help-step"><div class="num">4</div><div class="body"><b>排查</b>：若仍报「Token 无效」，先点上方「检查 Token」按钮，它会直接读出 GitHub 返回的权限，告诉你是缺 <code>gist</code> 还是令牌本身无效；若提示 404，通常是没勾 gist 或令牌已被撤销。</div></div>
-            </div>
-          </div>
-        </div></div>
-      </div>
-      <div class="acc" data-acc="backup">
-        <div class="acc-head" data-acc-toggle><span class="acc-t">数据备份</span><span class="acc-sub">导出 / 导入 / 清空</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
-        <div class="acc-body"><div class="acc-body-inner">
-          <div class="setting-row" style="margin-bottom:0">
-            <span class="hint">本地存储方案下，建议定期导出 JSON 备份。数据全部保存在你自己的浏览器中，不会上传到任何服务器。</span>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn" id="set-export">导出 JSON 备份</button>
-              <button class="btn" id="set-import">导入恢复</button>
-              <button class="btn btn-danger" id="set-clear">清空所有数据</button>
-            </div>
-          </div>
-        </div></div>
-      </div>
-      <div class="acc" data-acc="about">
-        <div class="acc-head" data-acc-toggle><span class="acc-t">关于本工作台</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
-        <div class="acc-body"><div class="acc-body-inner">
-          <div class="setting-row" style="margin-bottom:0">
-            <span class="hint">单文件 HTML 模板，可直接发给同事。对方在自己电脑/WorkBuddy 打开即是一套独立数据，互不影响。手机浏览器打开后可「添加到主屏幕」当 App 使用。</span>
-          </div>
-        </div></div>
+    </div>`;
+    html += `<div class="card" style="margin-top:12px">
+      <div class="acc-head" style="padding:0;border:none"><span class="acc-t">数据备份</span><span class="acc-sub">导出 / 导入 / 清空</span></div>
+      <div class="setting-row" style="margin-bottom:0;margin-top:10px">
+        <span class="hint">数据已存云端、多设备自动同步；导出仅作本地快照。</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="set-export">导出 JSON 备份</button>
+          <button class="btn" id="set-import">导入恢复</button>
+          <button class="btn btn-danger" id="set-clear">清空所有数据</button>
+        </div>
       </div>
     </div>`;
     document.getElementById("view-settings").innerHTML = html;
-    // 设置项手风琴：点击一级标题展开/收起
-    document.querySelectorAll("#view-settings .acc-head[data-acc-toggle]").forEach(h=>{
-      h.onclick=()=>{ const acc=h.closest(".acc"); if(acc) acc.classList.toggle("open"); };
-    });
-    const wx=document.getElementById("set-wx-save");
-    if(wx) wx.onclick=()=>{ state.settings.wxWebhook=document.getElementById("set-wx").value.trim(); state.settings.wxChannel=document.getElementById("set-wx-ch").value; save(); renderAll(); toast("已保存（"+channelName(state.settings.wxChannel)+"）"); };
+    const bn=document.getElementById("set-wbname-save");
+    if(bn) bn.onclick=()=>{
+      const v=document.getElementById("set-wbname").value.trim()||"工作台";
+      state.settings.workbenchName=v; save(); applyBrandName(); toast("工作台名称已保存");
+    };
+    const wxToggle=document.getElementById("set-wx-toggle");
+    if(wxToggle) wxToggle.onclick=()=>{
+      const inp=document.getElementById("set-wx");
+      if(inp.type==="password"){ inp.type="text"; inp.value=inp.getAttribute("data-real")||""; wxToggle.textContent="隐藏"; }
+      else { inp.type="password"; inp.value=wx?"*******":""; wxToggle.textContent="显示"; }
+    };
+    const wxSave=document.getElementById("set-wx-save");
+    if(wxSave) wxSave.onclick=()=>{
+      const inp=document.getElementById("set-wx");
+      const v=inp.value.trim();
+      /* 未点显示、仍是掩码时保留原值；清空则移除 */
+      const real = (v==="" || v==="*******") ? (inp.getAttribute("data-real")||"") : v;
+      state.settings.wxWebhook=real; state.settings.wxChannel="serverchan";
+      save(); renderSettings(); toast(real?"已保存（微信 Server酱）":"已清空提醒配置");
+    };
     const ndiag=document.getElementById("set-notif-diag"); if(ndiag) ndiag.onclick=runNotifDiag;
-    /* AI 复盘配置 */
-    const aiProv=document.getElementById("set-ai-prov");
-    if(aiProv) aiProv.onchange=()=>{
-      const p=AI_PROVIDERS[aiProv.value]||AI_PROVIDERS.deepseek;
-      state.settings.ai=Object.assign({}, state.settings.ai, {provider:aiProv.value, baseUrl:p.url, model:p.model});
-      const u=document.getElementById("set-ai-url"), mo=document.getElementById("set-ai-model"), tp=document.getElementById("ai-prov-tip");
-      if(u) u.value=p.url; if(mo) mo.value=p.model; if(tp) tp.textContent=p.tip;
-      save();
-    };
-    const aiSave=document.getElementById("set-ai-save");
-    if(aiSave) aiSave.onclick=()=>{
-      const g=id=>{ const e=document.getElementById(id); return e? e.value.trim():""; };
-      state.settings.ai={
-        provider: g("set-ai-prov")||"deepseek",
-        baseUrl: g("set-ai-url"), model: g("set-ai-model"), key: g("set-ai-key"),
-        syncKey: (document.getElementById("set-ai-synckey")||{}).checked===true
-      };
-      save(); renderSettings(); toast(aiReady()? "已保存，去「AI 复盘」点生成试试" : "已保存，但还缺接口地址 / 模型名 / Key");
-    };
-    const aiTestBtn=document.getElementById("set-ai-test");
-    if(aiTestBtn) aiTestBtn.onclick=()=>{
-      const g=id=>{ const e=document.getElementById(id); return e? e.value.trim():""; };
-      state.settings.ai=Object.assign({}, state.settings.ai, {provider:g("set-ai-prov")||"deepseek", baseUrl:g("set-ai-url"), model:g("set-ai-model"), key:g("set-ai-key")});
-      save(); aiTest();
-    };
-    const wxch=document.getElementById("set-wx-ch");
-    if(wxch) wxch.onchange=()=>{
-      const ch=wxch.value; const inp=document.getElementById("set-wx"); const hint=document.getElementById("wx-hint");
-      if(ch==="serverchan"){ inp.placeholder="粘贴 Server酱 SendKey（格式以 SCT 开头）"; if(hint) hint.innerHTML="选「微信(Server酱)」后把 SendKey 贴进来：① 会议将在开始前 1 天、1 小时、10 分钟自动推送提醒；② 工作可一键推送。SendKey 在 <b>sct.ftqq.com</b> 用微信扫码登录后获取（格式以 SCT 开头），消息会作为「服务通知」推到你个人微信。注意：本工作台为本地页面，提醒仅在页面保持打开时生效。"; }
-      else { inp.placeholder="粘贴群机器人 Webhook 地址"; if(hint) hint.innerHTML="把群机器人 Webhook 贴进来：① 会议将在开始前 1 天、1 小时、10 分钟自动推送提醒；② 工作可一键推送。支持<b>企业微信 / 飞书 / 钉钉</b>三种群机器人，按地址自动识别报文格式。注意：本工作台为本地页面，提醒仅在页面保持打开时生效。"; }
-      state.settings.wxChannel=ch; save();
-    };
-    const so=document.getElementById("set-sync-on");
-    if(so){ so.checked=!!state.settings.sync.enabled; so.onchange=()=>{ state.settings.sync.enabled=so.checked; save(); renderSettings(); }; }
-    const sa=document.getElementById("set-sync-auto");
-    if(sa){
-      if(state.settings.sync.auto===undefined) state.settings.sync.auto=true;   // 默认开启
-      sa.checked = state.settings.sync.auto!==false;
-      sa.onchange=()=>{ state.settings.sync.auto=sa.checked; save(); toast(sa.checked?"已开启自动同步（改动后自动上传 + 每 60 秒自动拉取）":"已关闭自动同步，需手动点「立即同步」"); };
-    }
-    const st=document.getElementById("set-sync-token"); if(st) st.onchange=()=>{ state.settings.sync.token=st.value.trim(); save(); };
-    const sg=document.getElementById("set-sync-gist"); if(sg) sg.onchange=()=>{ state.settings.sync.gistId=sg.value.trim(); save(); };
-    const gn=document.getElementById("set-gist-new"); if(gn) gn.onclick=createGist;
-    const sn=document.getElementById("set-sync-now"); if(sn) sn.onclick=syncNow;
-    const sd=document.getElementById("set-sync-diag"); if(sd) sd.onclick=runSyncDiag;
-    const rc=document.getElementById("set-reset-cloud"); if(rc) rc.onclick=resetFromCloud;
-    const sh=document.getElementById("syncHint"); if(sh) sh.textContent = isSyncOn()? "已开启，改动将自动同步" : (state.settings.sync.token? "已填 Token，填 Gist ID 或点「新建云端仓库」" : "未配置");
-    const fw=document.getElementById("fileWarn"); if(fw) fw.style.display = (location.protocol==="file:") ? "block" : "none";
-    const vc=document.getElementById("verCur"); if(vc) vc.textContent="v"+APP_VERSION;
-    const pb=document.getElementById("set-publish"); if(pb) pb.onclick=publishVersion;
-    const cu=document.getElementById("set-check-update"); if(cu) cu.onclick=()=>{ if(!isSyncOn()){ toast("请先开启云端同步"); setView("settings"); return; } setSyncStatus("检查更新…","sb-busy"); checkUpdate().then(has=>{ if(has){ setSyncStatus("有新版","sb-err"); } else { setSyncStatus("已是最新版","sb-busy"); toast("已是最新版 v"+APP_VERSION); } }); };
-    const un=document.getElementById("btnUpdateNow"); if(un) un.onclick=downloadUpdate;
-    const tc=document.getElementById("set-token-check"); if(tc) tc.onclick=verifyToken;
-    const ht=document.getElementById("set-help-toggle");
-    const hb=document.getElementById("set-help-box");
-    if(ht && hb){ ht.onclick=()=>{ const open=hb.classList.toggle("show"); ht.textContent=open?"收起图文步骤 ▲":"展开图文步骤 ▼"; }; }
     const ex=document.getElementById("set-export"); if(ex) ex.onclick=exportJSON;
     const im=document.getElementById("set-import"); if(im) im.onclick=()=>document.getElementById("fileInput").click();
     const cl=document.getElementById("set-clear");
     if(cl) cl.onclick=()=>{
       if(confirm("确定清空所有数据吗？此操作不可恢复。建议先导出备份。")){
-        if(confirm("再次确认：清空后所有工作/会议/备忘/灵感将永久删除？")){
+        if(confirm("再次确认：清空后所有工作/会议/随记/复盘/灵感将永久删除？")){
           localStorage.removeItem(STORE_KEY); localStorage.removeItem(SEED_FLAG);
-          state={tasks:[],meetings:[],memos:[],ideas:[],projects:[],routines:[],misc:[],settings:{wxWebhook:"",wxChannel:"wx"}}; save(); renderAll(); toast("已清空");
+          state={tasks:[],meetings:[],memos:[],ideas:[],projects:[],routines:[],misc:[],reviews:[],aiReviews:[],settings:{wxWebhook:"",wxChannel:"serverchan",workbenchName:"工作台"}}; save(); renderAll(); applyBrandName(); toast("已清空");
         }
       }
     };
@@ -3384,7 +3379,7 @@
         const data=JSON.parse(r.result);
         if(!data||typeof data!=="object"||!("tasks" in data)) throw new Error("格式不正确");
         const localSync = state.settings ? state.settings.sync : null;
-        state={tasks:data.tasks||[],meetings:data.meetings||[],memos:data.memos||[],ideas:data.ideas||[],projects:data.projects||[],routines:data.routines||[],misc:data.misc||[],settings:data.settings||{wxWebhook:"",wxChannel:"wx"}, meta:data.meta||{updatedAt:Date.now()}};
+        state={tasks:data.tasks||[],meetings:data.meetings||[],memos:data.memos||[],ideas:data.ideas||[],projects:data.projects||[],routines:data.routines||[],misc:data.misc||[],reviews:data.reviews||[],aiReviews:[],settings:data.settings||{wxWebhook:"",wxChannel:"wx"}, meta:data.meta||{updatedAt:Date.now()}};
         if(!state.settings.sync) state.settings.sync={enabled:false,token:"",gistId:"",updatedAt:0};
         if(localSync) state.settings.sync=Object.assign({}, state.settings.sync, localSync);
         localStorage.removeItem(SEED_FLAG);
@@ -3407,7 +3402,7 @@
     /* AI Key 默认不上传云端（用户未勾选「随云端同步」时剔除） */
     if(copy.settings && copy.settings.ai && !copy.settings.ai.syncKey) delete copy.settings.ai.key;
     /* 示例数据（sample:true）永不进云端：避免某台新设备把演示数据推上 Gist，污染所有设备的云端备份 */
-    const ARR=['tasks','meetings','memos','ideas','projects','routines','misc','aiReviews'];
+    const ARR=['tasks','meetings','memos','ideas','projects','routines','misc','aiReviews','reviews'];
     ARR.forEach(k=>{ if(Array.isArray(copy[k])) copy[k]=copy[k].filter(x=>!(x&&x.sample)); });
     return JSON.stringify(copy);
   }
@@ -3436,7 +3431,7 @@
   async function resetFromCloud(){
     if(!isSyncOn()){ toast("请先在设置中开启并配置云端同步"); setView("settings"); return; }
     if(!confirm("将以云端数据覆盖本机数据。本机尚未同步到云端的改动会丢失，确定继续？")) return;
-    const ARR=['tasks','meetings','memos','ideas','projects','routines','misc','aiReviews'];
+    const ARR=['tasks','meetings','memos','ideas','projects','routines','misc','aiReviews','reviews'];
     ARR.forEach(k=>{ state[k]=[]; });
     setSyncStatus("正在从云端恢复…","sb-busy");
     try{
@@ -3587,7 +3582,7 @@
     let remote; try{ remote=JSON.parse(f.content); }catch(e){ return; }
     const localSync=state.settings.sync;
     const localAI=state.settings.ai ? Object.assign({}, state.settings.ai) : null;
-    const ARRAYS=['tasks','meetings','memos','ideas','projects','routines','misc','aiReviews'];
+    const ARRAYS=['tasks','meetings','memos','ideas','projects','routines','misc','aiReviews','reviews'];
     // 合并双方墓碑（取较大时间戳），并传给合并器：已删除且无后续编辑的条目不再复活
     const lt=tombMap();
     const rt=(remote.meta && remote.meta.tombstones && typeof remote.meta.tombstones==="object") ? remote.meta.tombstones : {};
@@ -3748,11 +3743,6 @@
     b.onclick=()=>setView(b.getAttribute("data-view"));
   });
   buildMoreSheet();
-  /* AI 未开启时：复盘入口改叫「工作复盘」，避免出现点了用不了的功能名 */
-  if(!AI_ENABLED){
-    if(viewMeta.summary) viewMeta.summary.t="工作复盘";
-    document.querySelectorAll('[data-view="summary"]').forEach(b=>{ b.innerHTML=b.innerHTML.replace("AI 复盘","工作复盘"); });
-  }
   document.getElementById("btnSync").onclick=syncNow;
   document.getElementById("btnExport").onclick=exportJSON;
   document.getElementById("btnImport").onclick=()=>document.getElementById("fileInput").click();
@@ -3767,6 +3757,7 @@
 
   /* ---------- 启动 ---------- */
   renderAll();
+  applyBrandName();
 
   /* ---------- 关闭浏览器输入历史自动填充 ----------
      症状：点击文本框会弹出"以前填过的内容"下拉（如历次会议主题），遮挡界面且与工作台无关。
@@ -3839,7 +3830,7 @@
       const act=document.querySelector(".view.active");
       const v=act?String(act.id||"").replace(/^view-/,""):"overview";
       const map={overview:renderOverview, calendar:renderCalendar, routines:renderRoutines, tasks:renderTasks,
-                 meetings:renderMeetings, projects:renderProjects, memos:renderMemos, ideas:renderIdeas, summary:renderSummary};
+                 meetings:renderMeetings, projects:renderProjects, memos:renderMemos};
       const fn=map[v];
       if(fn) fn();
     }catch(e){ /* 自动刷新失败必须静默，不能影响主流程 */ }
