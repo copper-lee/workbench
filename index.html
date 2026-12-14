@@ -784,7 +784,7 @@
   "use strict";
   const STORE_KEY = "wb_workbench_data_v1";
   const SEED_FLAG  = "wb_workbench_seeded";
-  const APP_VERSION = "2026.09.28.74"; // 工作台代码版本（每次改功能后由助手递增末位），用于跨设备"自检更新"
+  const APP_VERSION = "2026.09.28.75"; // 工作台代码版本（每次改功能后由助手递增末位），用于跨设备"自检更新"
   const editing = {}; // 正在编辑的条目 id
 
   /* ---------- 工具 ---------- */
@@ -2272,8 +2272,8 @@
       <div class="field"><label>标签</label><input id="e-tags" value="${esc(x.tags||'')}"></div></div>
       <label class="ck-line"><input type="checkbox" id="e-flash"${x.flash?' checked':''}> 突发事项</label>
       <label class="ck-line" id="e-remind-field"><input type="checkbox" id="e-remind"${x.remind?' checked':''}> 单次提醒</label>
-      <div class="form-grid"><div class="field" id="e-due-field"><label>到期日</label><input id="e-due" type="date" value="${esc(x.due||'')}"></div>
-        <div class="field" id="e-start-field-edit"><label>开始日期</label><input id="e-start" type="date" value="${esc(x.start||'')}"></div></div>
+      <div class="form-grid"><div class="field" id="e-start-field-edit"><label>开始日期</label><input id="e-start" type="date" value="${esc(x.start||'')}"></div>
+        <div class="field" id="e-due-field"><label>到期日</label><input id="e-due" type="date" value="${esc(x.due||'')}"></div></div>
       <div class="field" id="e-note-field"><label>备注</label><input id="e-note" value="${esc(x.note||'')}"></div>
       <button type="button" class="btn btn-danger modal-del" id="te-del">删除这条工作</button>`;
   }
